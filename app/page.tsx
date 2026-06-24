@@ -32,30 +32,38 @@ const highlights = [
 
 export default function Home() {
   return (
-    <>
+    <div className="space-y-0">
       {/* Hero Section */}
-      <section className="space-y-8 rounded-3xl bg-gradient-to-br from-primary/10 via-slate-50 to-accent/5 px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-        <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-primary">Welcome to</p>
-          <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
-            Semester College
-          </h1>
-          <p className="text-lg font-semibold text-primary sm:text-xl">
-            Nurturing Minds at Every Stage
-          </p>
-          <p className="mx-auto max-w-2xl text-base leading-7 text-slate-700 sm:text-lg">
-            From primary through post-secondary education, we inspire curious learners to achieve their full potential in a safe, inclusive community.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+      <section className="bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+        <div className="mx-auto max-w-4xl space-y-8 text-center">
+          <div className="space-y-3">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
+              Welcome to
+            </p>
+            <h1 className="text-5xl font-black tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
+              Semester College
+            </h1>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xl font-bold text-blue-600 sm:text-2xl">
+              Nurturing Minds at Every Stage
+            </p>
+            <p className="mx-auto max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+              From primary through post-secondary education, we inspire curious learners to achieve their full potential in a safe, inclusive community.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-4 pt-4 sm:flex-row sm:justify-center">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-primary px-8 py-3 font-semibold text-white transition hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               Contact Us
             </Link>
             <Link
               href="/facilities"
-              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-8 py-3 font-semibold text-slate-950 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/50"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-blue-600 bg-white px-8 py-4 font-semibold text-blue-600 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
               Explore Our Facilities
             </Link>
@@ -64,54 +72,59 @@ export default function Home() {
       </section>
 
       {/* Welcome Section */}
-      <section className="space-y-6 rounded-3xl bg-white p-10 shadow-sm">
-        <div className="max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-950">About Semester College</h2>
-          <p className="mt-4 text-base leading-8 text-slate-700">
-            <span className="font-semibold">[EDIT: School intro paragraph here]</span> We combine rigorous academics with character development, fostering independent thinkers who are prepared for university and life. Our community values excellence, integrity, and mutual respect. <span className="font-semibold">[EDIT: Add a sentence about your unique mission]</span>
+      <section className="bg-white px-6 py-20 sm:px-10 lg:px-12">
+        <div className="mx-auto max-w-4xl space-y-6">
+          <h2 className="text-4xl font-black text-slate-950 sm:text-5xl">About Semester College</h2>
+          <p className="text-lg leading-8 text-slate-600">
+            <span className="font-semibold text-blue-600">[EDIT: School intro paragraph here]</span> We combine rigorous academics with character development, fostering independent thinkers who are prepared for university and life. Our community values excellence, integrity, and mutual respect. <span className="font-semibold text-blue-600">[EDIT: Add a sentence about your unique mission]</span>
           </p>
         </div>
       </section>
 
       {/* Highlights Section */}
-      <section className="space-y-8">
-        <div>
-          <h2 className="text-3xl font-bold text-slate-950">Why Choose Semester College?</h2>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map((highlight) => {
-            const Icon = highlight.icon;
-            return (
-              <div
-                key={highlight.title}
-                className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md"
-              >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <Icon className="h-6 w-6 text-primary" />
+      <section className="bg-slate-50 px-6 py-20 sm:px-10 lg:px-12">
+        <div className="mx-auto max-w-6xl space-y-12">
+          <div>
+            <h2 className="text-4xl font-black text-slate-950 sm:text-5xl">Why Choose Semester College?</h2>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((highlight) => {
+              const Icon = highlight.icon;
+              return (
+                <div
+                  key={highlight.title}
+                  className="group flex flex-col gap-4 rounded-2xl bg-white p-8 shadow-sm transition duration-300 hover:shadow-lg hover:-translate-y-1"
+                >
+                  <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 transition duration-300 group-hover:bg-blue-600">
+                    <Icon className="h-8 w-8 text-blue-600 transition duration-300 group-hover:text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-950">{highlight.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-600">{highlight.description}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-slate-950">{highlight.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{highlight.description}</p>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Call-to-Action Section */}
-      <section className="space-y-6 rounded-3xl bg-gradient-to-r from-primary to-slate-900 px-6 py-12 text-center text-white sm:px-10 lg:px-16">
-        <h2 className="text-2xl font-bold sm:text-3xl">Ready to Join Our Community?</h2>
-        <p className="mx-auto max-w-2xl text-base leading-7 text-white/90">
-          Get in touch to learn more about admissions, campus tours, or any questions you may have.
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 font-semibold text-primary transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white/50"
-        >
-          Contact Us Today
-        </Link>
+      <section className="bg-gradient-to-r from-blue-600 to-blue-800 px-6 py-16 text-center sm:px-10 lg:px-12 lg:py-20">
+        <div className="mx-auto max-w-3xl space-y-6">
+          <h2 className="text-4xl font-black text-white sm:text-5xl">Ready to Join Our Community?</h2>
+          <p className="text-lg leading-8 text-blue-100">
+            Get in touch to learn more about admissions, campus tours, or any questions you may have.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 font-semibold text-blue-600 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2"
+          >
+            Contact Us Today
+          </Link>
+        </div>
       </section>
-    </>
+    </div>
   );
 }
