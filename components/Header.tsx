@@ -11,7 +11,7 @@ const navLinks = [
   { label: 'Achievements', href: '/achievements' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' }
-];
+] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
