@@ -94,7 +94,7 @@ A static, responsive marketing website for a school. No login, no payments, no p
 - [x] Layout shell
 - [x] Homepage
 - [x] About
-- [ ] Facilities
+- [x] Facilities
 - [ ] Achievements
 - [ ] Gallery
 - [ ] Contact form
