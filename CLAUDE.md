@@ -99,3 +99,6 @@ A static, responsive marketing website for a school. No login, no payments, no p
 - [ ] Gallery
 - [ ] Contact form
 - [ ] Deploy to Vercel
+
+## TODO later
+- [ ] Full UI/design polish pass across all pages (blue, clean & modern theme)
