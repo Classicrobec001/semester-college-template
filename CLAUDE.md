@@ -97,7 +97,7 @@ A static, responsive marketing website for a school. No login, no payments, no p
 - [x] Facilities
 - [x] Achievements
 - [x] Gallery
-- [ ] Contact form
+- [x] Contact form
 - [ ] Deploy to Vercel
 
 ## TODO later
