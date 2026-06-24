@@ -93,7 +93,7 @@ A static, responsive marketing website for a school. No login, no payments, no p
 - [x] Fix Tailwind config / dev server runs
 - [x] Layout shell
 - [x] Homepage
-- [ ] About
+- [x] About
 - [ ] Facilities
 - [ ] Achievements
 - [ ] Gallery
