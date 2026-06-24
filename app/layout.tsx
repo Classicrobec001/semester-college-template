@@ -1,13 +1,15 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { Layout } from '../components/Layout';
+import { siteConfig } from '../data/siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Branmart School',
-  description: 'A responsive school website for prospective students, parents, and community members.',
+  title: siteConfig.name,
+  description: siteConfig.description,
   metadataBase: new URL('https://example.com'),
   openGraph: {
-    title: 'Branmart School',
-    description: 'Learn about our history, facilities, achievements, and contact information.',
+    title: siteConfig.name,
+    description: siteConfig.description,
     type: 'website'
   }
 };
@@ -15,7 +17,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Layout>{children}</Layout>
+      </body>
     </html>
   );
 }
