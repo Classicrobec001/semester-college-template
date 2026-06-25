@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Metadata } from 'next';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import { FAQ } from '../../components/FAQ';
 
 // Note: Metadata export won't work in 'use client' components
 // This is a limitation of Next.js App Router
@@ -268,6 +269,21 @@ const ContactPage = () => {
                 </button>
               </form>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ — shared with the About page (data/faq.ts) */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-10 lg:px-12">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold text-slate-950 sm:text-4xl">
+            Frequently asked questions
+          </h2>
+          <p className="mt-3 text-slate-600">
+            Answers to some of the questions families ask us most often.
+          </p>
+          <div className="mt-8">
+            <FAQ />
           </div>
         </div>
       </section>

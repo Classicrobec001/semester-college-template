@@ -1,88 +1,77 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
-import { BookOpen, Beaker, LibrarySquare, Trophy, Monitor, UtensilsCrossed } from 'lucide-react';
+import { facilitiesPage } from '../../data/facilities';
 
 export const metadata: Metadata = {
   title: 'Our Facilities | Semester College',
-  description: 'Explore Semester College\'s modern, well-equipped facilities including classrooms, science labs, library, sports facilities, computer lab, and cafeteria.'
+  description:
+    "Explore Semester College's facilities — classrooms, science and ICT laboratories, library, sports facilities, school buses, playground, and boarding accommodation."
 };
 
-const facilities = [
-  {
-    icon: BookOpen,
-    title: 'Modern Classrooms',
-    description: '[EDIT: Description of classroom features, learning environment, and technology integration]'
-  },
-  {
-    icon: Beaker,
-    title: 'Science Labs',
-    description: '[EDIT: Description of lab equipment, subjects covered, and hands-on learning opportunities]'
-  },
-  {
-    icon: LibrarySquare,
-    title: 'Library',
-    description: '[EDIT: Description of library resources, collection size, digital access, and study spaces]'
-  },
-  {
-    icon: Trophy,
-    title: 'Sports Facilities',
-    description: '[EDIT: Description of sports equipment, courts, fields, and athletic programs offered]'
-  },
-  {
-    icon: Monitor,
-    title: 'Computer Lab',
-    description: '[EDIT: Description of computer equipment, software, internet access, and digital learning]'
-  },
-  {
-    icon: UtensilsCrossed,
-    title: 'Cafeteria',
-    description: '[EDIT: Description of meal options, dietary accommodations, and dining experience]'
-  }
-];
+const containerClass = 'mx-auto max-w-7xl px-6 sm:px-10 lg:px-12';
 
 export default function FacilitiesPage() {
   return (
-    <div className="space-y-0">
-      {/* Page Header */}
-      <section className="bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl font-black tracking-tight text-slate-950 sm:text-6xl">
-            Our Facilities
+    <div>
+      {/* 1. Page header */}
+      <section className="bg-brand-50">
+        <div className={`${containerClass} py-16 text-center lg:py-20`}>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+            {facilitiesPage.header.title}
           </h1>
-          <p className="mt-4 text-lg text-slate-600">
-            Modern spaces designed to inspire learning and growth
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+            {facilitiesPage.header.subtitle}
           </p>
         </div>
       </section>
 
-      {/* Facilities Grid */}
-      <section className="bg-white px-6 py-20 sm:px-10 lg:px-12">
-        <div className="mx-auto max-w-6xl space-y-12">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {facilities.map((facility) => {
-              const Icon = facility.icon;
-              return (
-                <div
-                  key={facility.title}
-                  className="flex flex-col gap-4 rounded-2xl bg-slate-50 p-6 shadow-sm transition hover:shadow-md"
-                >
-                  {/* Image Placeholder */}
-                  <div className="relative h-40 rounded-lg bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center border-2 border-dashed border-blue-200">
-                    <span className="text-sm font-semibold text-blue-600">[Photo will go here]</span>
-                  </div>
+      {/* 2. Facilities grid (image-forward cards) */}
+      <section className="bg-white">
+        <div className={`${containerClass} py-16 lg:py-20`}>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {facilitiesPage.intro.heading}
+          </h2>
 
-                  {/* Icon and Title */}
-                  <div className="flex items-center gap-3">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-                      <Icon className="h-6 w-6 text-blue-600" />
-                    </div>
-                    <h3 className="text-lg font-bold text-slate-950">{facility.title}</h3>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-sm leading-6 text-slate-600">{facility.description}</p>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+            {facilitiesPage.items.map((facility) => (
+              <article
+                key={facility.title}
+                className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+              >
+                {/* Placeholder stock photo — swap for a real photo via Cloudinary */}
+                <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
+                  <Image
+                    src={facility.image.src}
+                    alt={facility.image.alt}
+                    fill
+                    sizes="(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition duration-300 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-amber-800">
+                    Placeholder
+                  </span>
                 </div>
-              );
-            })}
+
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-slate-900">{facility.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{facility.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Video tour — clearly-marked placeholder for real embeds later */}
+      <section className="bg-slate-50">
+        <div className={`${containerClass} py-16 lg:py-20`}>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {facilitiesPage.videoTour.heading}
+          </h2>
+          <div className="mt-8 flex aspect-video w-full items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white">
+            <span className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+              {facilitiesPage.videoTour.note}
+            </span>
           </div>
         </div>
       </section>
