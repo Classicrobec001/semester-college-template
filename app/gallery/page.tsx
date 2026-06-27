@@ -1,53 +1,52 @@
 import type { Metadata } from 'next';
-import { Image as ImageIcon } from 'lucide-react';
+import { galleryPage } from '../../data/gallery';
+import { GalleryGrid } from '../../components/GalleryGrid';
 
 export const metadata: Metadata = {
   title: 'Gallery | Semester College',
-  description: 'Explore photo and video highlights from Semester College — classrooms, events, sports, and campus life.'
+  description:
+    'Photo and video highlights from Semester College — graduation ceremonies, sports day, cultural day, excursions, classroom activities, and events.'
 };
 
-const galleryItems = Array.from({ length: 9 }, (_, idx) => ({
-  id: idx + 1,
-  title: `[EDIT: Photo/Video Title ${idx + 1}]`,
-  category: '[EDIT: Category e.g. Sports, Events, Campus]'
-}));
+const containerClass = 'mx-auto max-w-7xl px-6 sm:px-10 lg:px-12';
 
 export default function GalleryPage() {
   return (
-    <div className="space-y-0">
-      {/* Page Header */}
-      <section className="bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl font-black tracking-tight text-slate-950 sm:text-6xl">
-            Gallery
+    <div>
+      {/* Page header */}
+      <section className="bg-brand-50">
+        <div className={`${containerClass} py-16 text-center lg:py-20`}>
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+            {galleryPage.header.title}
           </h1>
-          <p className="mt-4 text-lg text-slate-600">
-            Photos and videos from our campus, events, and student life
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+            {galleryPage.header.subtitle}
           </p>
         </div>
       </section>
 
-      {/* Gallery Grid */}
-      <section className="bg-white px-6 py-20 sm:px-10 lg:px-12">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryItems.map((item) => (
+      {/* Filterable photo categories */}
+      <section className="bg-white">
+        <div className={`${containerClass} py-16 lg:py-20`}>
+          <GalleryGrid categories={galleryPage.categories} />
+        </div>
+      </section>
+
+      {/* Video highlights — clearly-marked placeholders for real embeds later */}
+      <section className="bg-slate-50">
+        <div className={`${containerClass} py-16 lg:py-20`}>
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {galleryPage.videos.heading}
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {Array.from({ length: galleryPage.videos.count }).map((_, index) => (
               <div
-                key={item.id}
-                className="group cursor-pointer overflow-hidden rounded-2xl bg-slate-100 transition hover:shadow-lg hover:-translate-y-1"
+                key={index}
+                className="flex aspect-video items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-white"
               >
-                {/* Image Placeholder */}
-                <div className="relative aspect-square flex items-center justify-center bg-gradient-to-br from-slate-200 to-slate-100">
-                  <ImageIcon className="h-12 w-12 text-slate-400" />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
-                    <p className="text-sm font-semibold text-white">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-slate-200">
-                      {item.category}
-                    </p>
-                  </div>
-                </div>
+                <span className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+                  {galleryPage.videos.note}
+                </span>
               </div>
             ))}
           </div>
