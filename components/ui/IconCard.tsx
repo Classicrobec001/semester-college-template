@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 // Maps the string icon keys used in the data files to Lucide components.
-const ICONS: Record<string, LucideIcon> = {
+export const ICONS: Record<string, LucideIcon> = {
   shield: Shield,
   award: Award,
   users: Users,
