@@ -1,10 +1,11 @@
 /**
  * About page content for Semester College.
  *
- * Edit all About-page wording here. Core values are NOT duplicated here — they
- * are pulled from data/values.ts (shared with the homepage). FAQ content lives
- * in data/faq.ts. The Principal portrait is a temporary stock photo: swap
- * `principal.image.src` for a real Cloudinary URL before launch.
+ * SHOWCASE TEMPLATE: this is realistic but entirely fictional sample content for
+ * a demo school. Names, dates, and affiliations are illustrative only — replace
+ * with the real school's details (and a real Principal photo via Cloudinary)
+ * before using in production. Core values come from data/values.ts; FAQ from
+ * data/faq.ts.
  */
 
 export const about = {
@@ -18,9 +19,9 @@ export const about = {
   history: {
     heading: 'Our history',
     paragraphs: [
-      '[PLACEHOLDER] Semester College was founded on a simple belief: that one school can support a child through every stage of their education. From our earliest days we set out to bring primary, secondary, and post-secondary learning together on a single, connected campus.',
-      '[PLACEHOLDER] Over the years we have grown into a close community of students, families, and dedicated staff, while holding on to the personal attention that defined us from the start. [Replace with your school’s real founding story, dates, and key milestones.]',
-      '[PLACEHOLDER] Today, Semester College continues to combine academic rigour with genuine care, preparing learners of all ages for university, careers, and life beyond the classroom.'
+      'Founded in 1999, Semester College began as a small primary school with just three classrooms and a simple conviction: that one school could nurture a child through every stage of their education. Families were drawn from the start to our blend of academic rigour and genuine care.',
+      'Over the next two decades the school grew into a full all-through institution, adding secondary and post-secondary programmes, modern laboratories, a library, and sporting facilities — while holding on to the close, personal attention that defined our earliest days.',
+      'Today, Semester College educates students from Nursery through post-secondary on one connected campus, and our graduates go on to leading universities in Nigeria and beyond. Our story is still being written, by every student who walks through our gates.'
     ]
   },
 
@@ -30,12 +31,12 @@ export const about = {
     mission: {
       title: 'Our mission',
       body:
-        '[PLACEHOLDER] To provide an inclusive, supportive, and academically rigorous education that helps every student — from their first year of primary to their final post-secondary qualification — grow in knowledge, character, and confidence.'
+        'To provide an inclusive, supportive, and academically rigorous education that helps every student — from their first year of primary to their final post-secondary qualification — grow in knowledge, character, and confidence.'
     },
     vision: {
       title: 'Our vision',
       body:
-        '[PLACEHOLDER] To be a school where learners of every age discover their potential, value one another, and leave ready to contribute meaningfully to the world around them.'
+        'To be a school where learners of every age discover their potential, value one another, and leave ready to contribute meaningfully to their communities and the wider world.'
     }
   },
 
@@ -47,27 +48,33 @@ export const about = {
 
   // 5. MESSAGE FROM THE PRINCIPAL --------------------------------------------
   // IMAGE SWAP: replace `image.src` with a real Cloudinary photo of the
-  // Principal. The message and name below are placeholders.
+  // Principal. Name below is an illustrative, fictional sample.
   principal: {
     heading: 'A message from our Principal',
     image: {
       src: 'https://images.unsplash.com/photo-1590086782957-93c06ef21604?auto=format&fit=crop&w=900&q=80',
-      alt: 'Placeholder portrait of the Semester College Principal'
+      alt: 'Portrait of the Semester College Principal (sample photo)'
     },
     message: [
-      '[PLACEHOLDER MESSAGE — replace with a real message from your Principal before launch.]',
-      'Welcome to Semester College. Whether your child is taking their very first steps in primary school or preparing for life after post-secondary, our goal is the same: to know every student as an individual and to help them thrive both academically and personally. We look forward to welcoming your family to our community.'
+      'Welcome to Semester College. For more than twenty years, our community has been built on a simple promise: to know every child as an individual and to help them flourish — academically, socially, and personally.',
+      'Whether your child is taking their very first steps in our Nursery or preparing for university after Senior Secondary, you will find dedicated teachers, a safe and caring environment, and high expectations matched by real support. We would be delighted to welcome your family for a visit.'
     ],
-    name: '[Principal name]',
+    name: 'Mrs. Folake Adeyemi',
     title: 'Principal, Semester College'
   },
 
   // 6. ACCREDITATION & AFFILIATIONS ------------------------------------------
+  // Illustrative sample affiliations — replace with the school's real
+  // accreditation logos/bodies before launch.
   accreditation: {
     heading: 'Accreditation & affiliations',
-    note: '[replace with real accreditation logos]',
-    // Number of placeholder logo slots to render.
-    logoCount: 4
+    intro: 'Recognised by and affiliated with respected education bodies across Nigeria.',
+    affiliations: [
+      'Lagos State Ministry of Education',
+      'WAEC',
+      'NECO',
+      'NAPPS Nigeria'
+    ]
   },
 
   // 7. FAQ (questions/answers come from data/faq.ts) -------------------------

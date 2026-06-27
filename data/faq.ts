@@ -17,17 +17,17 @@ export const faqs: FaqItem[] = [
   {
     question: 'What curriculum do you offer?',
     answer:
-      '[PLACEHOLDER] Semester College offers a broad, all-through curriculum from primary to post-secondary level. [Replace with the specific curriculum, exam boards, and subject pathways your school follows.]'
+      'Semester College follows the Nigerian national curriculum alongside international best practice, from Nursery and Primary through Junior and Senior Secondary. Senior students are prepared for the WAEC and NECO examinations across science, arts, and commercial subject pathways.'
   },
   {
     question: 'Do you provide transportation?',
     answer:
-      '[PLACEHOLDER] Yes — school bus transport is available along several routes. [Replace with your actual routes, pick-up areas, timings, and fees.]'
+      'Yes. Our school buses run daily along established routes across Ikeja, Maryland, Magodo, and the surrounding areas. Pick-up and drop-off points, timings, and fees vary by route — contact the school office for the schedule nearest you.'
   },
   {
     question: 'What extracurricular activities are available?',
     answer:
-      '[PLACEHOLDER] Students can take part in a range of sports, arts, clubs, and leadership activities. [Replace with the specific clubs, teams, and programmes your school runs.]'
+      'Students can join a wide range of clubs and teams — football, basketball, athletics, debate, music, drama, coding, and the press club among them — alongside regular excursions, community projects, and leadership programmes.'
   },
   {
     question: 'How do I apply?',

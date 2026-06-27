@@ -16,7 +16,7 @@ import { coreValues, type CardItem } from './values';
 export type { CardItem };
 
 export interface Stat {
-  /** Keep as a bracketed placeholder (e.g. "[X]%") until you have real figures. */
+  /** Sample figure (e.g. "95%") — replace with real, verified numbers. */
   value: string;
   label: string;
 }
@@ -141,64 +141,66 @@ export const home = {
   },
 
   // 6. ACADEMIC EXCELLENCE & ACHIEVEMENTS ------------------------------------
-  // NOTE: stats use bracketed [X] placeholders on purpose — replace with real,
-  // verified figures before launch. Do not publish invented numbers.
+  // SHOWCASE: illustrative sample figures — replace with real, verified numbers.
   achievements: {
     heading: 'A track record of achievement',
     intro:
       'Our students consistently progress to the next stage of their education well prepared and full of confidence.',
     stats: [
-      { value: '[X]%', label: 'of graduates progress to university or further study' },
-      { value: '[X]:1', label: 'average student-to-teacher ratio' },
-      { value: '[X]+', label: 'co-curricular clubs and activities' },
-      { value: '[X]', label: 'years educating our community' }
+      { value: '95%', label: 'of graduates progress to university or further study' },
+      { value: '18:1', label: 'average student-to-teacher ratio' },
+      { value: '30+', label: 'co-curricular clubs and activities' },
+      { value: '25+', label: 'years educating our community' }
     ] as Stat[],
     cta: { label: 'See our achievements', href: '/achievements' as const }
   },
 
   // 7. TESTIMONIALS ----------------------------------------------------------
-  // PLACEHOLDERS ONLY. Replace each quote and attribution with a real, approved
-  // parent or student quote before launch. Do not invent quotes or names.
+  // SHOWCASE: realistic but fictional sample quotes — replace with real, approved
+  // quotes (and names) before launch. No real individuals are represented.
   testimonials: {
     heading: 'What our community says',
     items: [
       {
-        quote: '[PLACEHOLDER TESTIMONIAL — replace with a real parent quote before launch.]',
-        attribution: '[Attribution — e.g. Parent of a primary student]'
+        quote:
+          'My daughter has grown so much in confidence since joining Semester College. Her teachers genuinely know her, and because it is one school for every stage, we never worry about moving her elsewhere.',
+        attribution: 'Mrs. Ngozi Okafor, parent of a Year 5 pupil'
       },
       {
-        quote: '[PLACEHOLDER TESTIMONIAL — replace with a real parent quote before launch.]',
-        attribution: '[Attribution — e.g. Parent of a secondary student]'
+        quote:
+          'The science and ICT labs are excellent, and the teachers push the students to aim high. My son left with the WAEC results he needed for his first-choice university.',
+        attribution: 'Mr. Bola Akinyemi, parent of a Senior Secondary student'
       },
       {
-        quote: '[PLACEHOLDER TESTIMONIAL — replace with a real student or alumni quote before launch.]',
-        attribution: '[Attribution — e.g. Post-secondary graduate]'
+        quote:
+          'I joined in primary and graduated from the post-secondary programme. The debate club and the support of caring teachers shaped who I am today.',
+        attribution: 'Zainab Yusuf, Class of 2019'
       }
     ] as Testimonial[]
   },
 
   // 8. LATEST NEWS / EVENTS --------------------------------------------------
-  // PLACEHOLDERS ONLY. Replace with real news and events before launch.
+  // SHOWCASE: sample posts — replace with real news and events before launch.
   news: {
     heading: 'Latest news & events',
     items: [
       {
-        tag: '[Category]',
-        date: '[Date]',
-        title: '[PLACEHOLDER — replace with real news before launch]',
-        excerpt: '[Short summary of the news item or upcoming event goes here.]'
+        tag: 'Admissions',
+        date: '12 June 2026',
+        title: 'Applications now open for the 2026/2027 session',
+        excerpt: 'Book a campus visit to meet our admissions team and tour the school ahead of the new academic year.'
       },
       {
-        tag: '[Category]',
-        date: '[Date]',
-        title: '[PLACEHOLDER — replace with real news before launch]',
-        excerpt: '[Short summary of the news item or upcoming event goes here.]'
+        tag: 'Sports',
+        date: '28 May 2026',
+        title: 'Semester College wins the Lagos Schools Football Cup',
+        excerpt: 'Our senior boys capped an unbeaten season with a 2–0 victory in a hard-fought final.'
       },
       {
-        tag: '[Category]',
-        date: '[Date]',
-        title: '[PLACEHOLDER — replace with real news before launch]',
-        excerpt: '[Short summary of the news item or upcoming event goes here.]'
+        tag: 'Events',
+        date: '15 May 2026',
+        title: 'A vibrant Cultural Day celebration',
+        excerpt: 'Students showcased music, dance, and traditional dress from across Nigeria and beyond.'
       }
     ] as NewsItem[]
   },

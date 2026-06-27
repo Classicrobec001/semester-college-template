@@ -1,21 +1,19 @@
 /**
  * Achievements page content for Semester College.
  *
- * This page builds parent trust, so the structure and labels are real and
- * credible — but EVERY specific award name, year, percentage, and person is a
- * clearly-bracketed placeholder. Do not replace these with fabricated metrics
- * or real-looking names; swap in verified, approved details before launch.
+ * SHOWCASE TEMPLATE: all awards, figures, and names below are realistic but
+ * entirely FICTIONAL sample content for a demo school. Replace with the real
+ * school's verified results, awards, and approved alumni stories before launch.
+ * No real individuals or any real institution's actual data are represented.
  */
 
 export interface AwardItem {
-  /** Bracketed placeholder name — keep the brackets until you have a real one. */
   name: string;
   meta: string;
   description: string;
 }
 
 export interface ExamStat {
-  /** Use "[X]%"-style placeholders until you have verified figures. */
   value: string;
   label: string;
 }
@@ -39,61 +37,63 @@ export const achievementsPage = {
     heading: 'Competition awards',
     items: [
       {
-        name: '[Award/competition name — e.g. regional science fair]',
-        meta: '[Year]',
-        description: '[Brief note on the competition and what our students achieved.]'
+        name: 'State Inter-School Science Fair — 1st Place',
+        meta: '2024',
+        description: 'Our senior science team took first place for a project on affordable water purification.'
       },
       {
-        name: '[Award/competition name — e.g. inter-school debate]',
-        meta: '[Year]',
-        description: '[Brief note on the competition and what our students achieved.]'
+        name: 'Regional Mathematics Olympiad — Gold',
+        meta: '2024',
+        description: 'Three of our students finished in the regional top ten, bringing home a team gold.'
       },
       {
-        name: '[Award/competition name — e.g. mathematics olympiad]',
-        meta: '[Year]',
-        description: '[Brief note on the competition and what our students achieved.]'
+        name: 'National Debate Championship — Finalists',
+        meta: '2023',
+        description: 'Our debate club reached the national final, ranked among the best in the country.'
       },
       {
-        name: '[Award/competition name — e.g. spelling bee]',
-        meta: '[Year]',
-        description: '[Brief note on the competition and what our students achieved.]'
+        name: 'Junior Spelling Bee — Champions',
+        meta: '2023',
+        description: 'Our primary team won the zonal spelling bee for the second year running.'
       }
     ] as AwardItem[]
   },
 
   // 3. WAEC / NECO RESULTS ---------------------------------------------------
+  // Illustrative sample figures for a fictional graduating class.
   examResults: {
     heading: 'WAEC & NECO results',
     intro:
       'Our senior students consistently perform well in national examinations and move on well prepared for the next stage.',
-    note: '[Figures are placeholders — replace with your school’s verified WAEC/NECO results before launch.]',
+    note: 'Sample results based on a recent senior secondary graduating class.',
     stats: [
-      { value: '[X]%', label: 'WAEC credit passes (5+ including English & Maths)' },
-      { value: '[X]%', label: 'NECO credit passes (5+ including English & Maths)' },
-      { value: '[X]%', label: 'of graduates progressed to university or further study' }
+      { value: '92%', label: 'WAEC credit passes (5+ including English & Maths)' },
+      { value: '89%', label: 'NECO credit passes (5+ including English & Maths)' },
+      { value: '95%', label: 'of graduates progressed to university or further study' }
     ] as ExamStat[]
   },
 
   // 4. ALUMNI SUCCESS STORIES ------------------------------------------------
-  // Each card MUST stay clearly marked as a placeholder until replaced with a
-  // real, approved alumni story. Do not invent names or stories.
   alumni: {
     heading: 'Alumni success stories',
     items: [
       {
-        name: '[Alumnus / alumna name]',
-        meta: '[Class of YYYY]',
-        story: '[PLACEHOLDER — replace with real alumni story before launch.]'
+        name: 'Chidinma Eze',
+        meta: 'Class of 2016',
+        story:
+          'After excelling in the sciences at Semester College, Chidinma went on to study Medicine at the University of Lagos and now works as a junior doctor.'
       },
       {
-        name: '[Alumnus / alumna name]',
-        meta: '[Class of YYYY]',
-        story: '[PLACEHOLDER — replace with real alumni story before launch.]'
+        name: 'Tunde Bakare',
+        meta: 'Class of 2014',
+        story:
+          'Tunde discovered a love of coding in our ICT lab. He read Computer Science at university and now builds software at a Lagos fintech company.'
       },
       {
-        name: '[Alumnus / alumna name]',
-        meta: '[Class of YYYY]',
-        story: '[PLACEHOLDER — replace with real alumni story before launch.]'
+        name: 'Aisha Mohammed',
+        meta: 'Class of 2018',
+        story:
+          'A standout debater and head girl, Aisha studied Law and is currently completing her training at the Nigerian Law School.'
       }
     ] as AlumniStory[]
   },
@@ -103,24 +103,24 @@ export const achievementsPage = {
     heading: 'Sports trophies',
     items: [
       {
-        name: '[Trophy/title — e.g. inter-school football cup]',
-        meta: '[Sport] · [Year]',
-        description: '[Brief note on the tournament and result.]'
+        name: 'Lagos Schools Football Cup — Winners',
+        meta: 'Football · 2024',
+        description: 'Our senior boys lifted the cup after an unbeaten run through the tournament.'
       },
       {
-        name: '[Trophy/title — e.g. athletics championship]',
-        meta: '[Sport] · [Year]',
-        description: '[Brief note on the tournament and result.]'
+        name: 'Inter-House Athletics Championship',
+        meta: 'Athletics · 2024',
+        description: 'Record-breaking performances across track and field events on sports day.'
       },
       {
-        name: '[Trophy/title — e.g. basketball league]',
-        meta: '[Sport] · [Year]',
-        description: '[Brief note on the tournament and result.]'
+        name: 'Zonal Basketball League — Runners-up',
+        meta: 'Basketball · 2023',
+        description: 'Our girls’ team finished second in a closely contested zonal final.'
       },
       {
-        name: '[Trophy/title — e.g. table tennis tournament]',
-        meta: '[Sport] · [Year]',
-        description: '[Brief note on the tournament and result.]'
+        name: 'Table Tennis Open — Champions',
+        meta: 'Table tennis · 2023',
+        description: 'Two of our students took the singles and doubles titles.'
       }
     ] as AwardItem[]
   },
@@ -130,24 +130,24 @@ export const achievementsPage = {
     heading: 'Academic recognitions',
     items: [
       {
-        name: '[Recognition/honour — e.g. best results in the district]',
-        meta: '[Year]',
-        description: '[Brief description of the recognition and who awarded it.]'
+        name: 'Best WAEC Results in the District',
+        meta: '2024',
+        description: 'Recognised by the local education authority for outstanding examination performance.'
       },
       {
-        name: '[Recognition/honour — e.g. subject excellence award]',
-        meta: '[Year]',
-        description: '[Brief description of the recognition and who awarded it.]'
+        name: 'Subject Excellence Award — Sciences',
+        meta: '2023',
+        description: 'Honoured for consistently strong results across biology, chemistry, and physics.'
       },
       {
-        name: '[Recognition/honour — e.g. teacher of the year]',
-        meta: '[Year]',
-        description: '[Brief description of the recognition and who awarded it.]'
+        name: 'Teacher of the Year — State Award',
+        meta: '2023',
+        description: 'One of our senior teachers received a state award for excellence in teaching.'
       },
       {
-        name: '[Recognition/honour — e.g. scholarship awarded to a student]',
-        meta: '[Year]',
-        description: '[Brief description of the recognition and who awarded it.]'
+        name: 'Merit Scholarships Awarded',
+        meta: '2022',
+        description: 'Several graduating students earned merit scholarships to leading universities.'
       }
     ] as AwardItem[]
   }

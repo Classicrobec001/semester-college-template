@@ -44,7 +44,7 @@ export function GalleryGrid({ categories }: GalleryGridProps) {
           <section key={category.key} aria-labelledby={`cat-${category.key}`}>
             <h2
               id={`cat-${category.key}`}
-              className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+              className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
             >
               {category.name}
             </h2>
@@ -59,11 +59,8 @@ export function GalleryGrid({ categories }: GalleryGridProps) {
                     alt={image.alt}
                     fill
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
-                    className="object-cover transition duration-300 group-hover:scale-[1.04]"
+                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">
-                    Placeholder
-                  </span>
                 </div>
               ))}
             </div>

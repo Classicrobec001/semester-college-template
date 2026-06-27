@@ -34,15 +34,15 @@ interface IconCardProps {
   description: string;
 }
 
-/** Shared icon + title + description card, used on the homepage and About page. */
+/** Shared airy icon + title + description block (matches the homepage values). */
 export function IconCard({ icon, title, description }: IconCardProps) {
   const Icon = ICONS[icon] ?? Sparkles;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
+    <div>
       <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
         <Icon className="h-5 w-5" />
       </span>
-      <h3 className="mt-4 text-lg font-bold text-slate-900">{title}</h3>
+      <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
       <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
     </div>
   );

@@ -1,11 +1,18 @@
 export const siteConfig = {
   name: 'Semester College',
   description: 'A responsive school website for parents, students, and community members.',
+  // SHOWCASE TEMPLATE: realistic but fictional sample contact details for a demo
+  // Lagos school — replace with the real school's details before launch.
   contact: {
-    phone: '[PHONE]',
-    email: '[EMAIL]',
-    address: '[ADDRESS]',
-    // WhatsApp: digits only with country code, no "+" or spaces (e.g. 2348012345678).
-    whatsapp: '[PLACEHOLDER_NUMBER]'
+    phone: '+234 801 234 5678',
+    email: 'hello@semestercollege.edu.ng',
+    address: '12 Adeyemi Crescent, Ikeja GRA, Lagos, Nigeria',
+    // WhatsApp: digits only with country code, no "+" or spaces.
+    whatsapp: '2348012345678'
+  },
+  social: {
+    facebook: 'https://facebook.com/semestercollege',
+    instagram: 'https://instagram.com/semestercollege',
+    x: 'https://x.com/semestercollege'
   }
 };
