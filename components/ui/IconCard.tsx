@@ -14,7 +14,8 @@ import {
 } from 'lucide-react';
 
 // Maps the string icon keys used in the data files to Lucide components.
-export const ICONS: Record<string, LucideIcon> = {
+// `IconKey` gives data files a compile-time check that an icon name is valid.
+export const ICONS = {
   shield: Shield,
   award: Award,
   users: Users,
@@ -26,10 +27,13 @@ export const ICONS: Record<string, LucideIcon> = {
   'book-open': BookOpen,
   dumbbell: Dumbbell,
   palette: Palette
-};
+} satisfies Record<string, LucideIcon>;
+
+/** Valid icon names accepted by the data files. */
+export type IconKey = keyof typeof ICONS;
 
 interface IconCardProps {
-  icon: string;
+  icon: IconKey;
   title: string;
   description: string;
 }

@@ -35,8 +35,8 @@ export default function AchievementsPage() {
           <Label>Competitions</Label>
           <h2 className={`mt-4 ${headingClass}`}>{achievementsPage.competitions.heading}</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {achievementsPage.competitions.items.map((item) => (
-              <AwardCard key={item.name} icon={Trophy} item={item} />
+            {achievementsPage.competitions.items.map((item, index) => (
+              <AwardCard key={index} icon={Trophy} item={item} />
             ))}
           </div>
         </div>
@@ -70,8 +70,8 @@ export default function AchievementsPage() {
           <Label>Alumni</Label>
           <h2 className={`mt-4 ${headingClass}`}>{achievementsPage.alumni.heading}</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {achievementsPage.alumni.items.map((item) => (
-              <figure key={item.name} className="flex h-full flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+            {achievementsPage.alumni.items.map((item, index) => (
+              <figure key={index} className="flex h-full flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200">
                 <blockquote className="flex-1 leading-7 text-slate-700">{item.story}</blockquote>
                 <figcaption className="mt-5 border-t border-slate-200 pt-4">
                   <p className="font-bold text-slate-900">{item.name}</p>
@@ -89,8 +89,8 @@ export default function AchievementsPage() {
           <Label>Sport</Label>
           <h2 className={`mt-4 ${headingClass}`}>{achievementsPage.sports.heading}</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {achievementsPage.sports.items.map((item) => (
-              <AwardCard key={item.name} icon={Medal} item={item} />
+            {achievementsPage.sports.items.map((item, index) => (
+              <AwardCard key={index} icon={Medal} item={item} />
             ))}
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function AchievementsPage() {
           <h2 className={`mt-4 ${headingClass}`}>{achievementsPage.academics.heading}</h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {achievementsPage.academics.items.map((item, index) => (
-              <AwardCard key={item.name} icon={index % 2 === 0 ? Award : GraduationCap} item={item} />
+              <AwardCard key={index} icon={index % 2 === 0 ? Award : GraduationCap} item={item} />
             ))}
           </div>
         </div>

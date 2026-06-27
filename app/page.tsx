@@ -1,19 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque } from 'next/font/google';
 import { MapPin, Phone, Mail, ArrowRight, Sparkles } from 'lucide-react';
 import { home } from '../data/home';
-import { siteConfig } from '../data/siteConfig';
-import { ICONS } from '../components/ui/IconCard';
-
-// Homepage-scoped display font (other routes stay on Inter via globals.css).
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-bricolage',
-  display: 'swap'
-});
+import { siteConfig, telHref } from '../data/siteConfig';
+import { ICONS, type IconKey } from '../components/ui/IconCard';
+import {
+  Label,
+  containerClass,
+  sectionPad,
+  headingClass,
+  primaryBtnClass,
+  ghostBtnClass
+} from '../components/ui/Section';
 
 export const metadata: Metadata = {
   title: 'Semester College | Welcome to Our Community',
@@ -21,26 +20,13 @@ export const metadata: Metadata = {
     'Semester College offers rigorous academics and character development from primary through post-secondary education. Learn about our programs, facilities, and admissions.'
 };
 
-const containerClass = 'mx-auto max-w-7xl px-6 sm:px-10 lg:px-12';
-const sectionPad = 'py-24 lg:py-32';
-const headingClass =
-  'font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold tracking-tight text-slate-900 [text-wrap:balance]';
-const primaryBtnClass =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
-const ghostBtnClass =
-  'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
-
-function Label({ children, tone = 'text-brand-600' }: { children: React.ReactNode; tone?: string }) {
-  return <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${tone}`}>{children}</p>;
-}
-
-function iconFor(key: string) {
+function iconFor(key: IconKey) {
   return ICONS[key] ?? Sparkles;
 }
 
 export default function Home() {
   return (
-    <div className={display.variable}>
+    <div>
       {/* 1. Hero — photo-led, immersive */}
       <section className="relative isolate overflow-hidden">
         <Image
@@ -318,7 +304,7 @@ export default function Home() {
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-5 w-5 flex-none text-white" />
                   <dd>
-                    <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-white">
+                    <a href={telHref(siteConfig.contact.phone)} className="hover:text-white">
                       {siteConfig.contact.phone}
                     </a>
                   </dd>

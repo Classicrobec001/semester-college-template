@@ -16,3 +16,6 @@ export const siteConfig = {
     x: 'https://x.com/semestercollege'
   }
 };
+
+/** Build a valid `tel:` URI by stripping spaces/punctuation from a phone number. */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;

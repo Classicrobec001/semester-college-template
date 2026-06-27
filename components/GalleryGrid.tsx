@@ -42,12 +42,12 @@ export function GalleryGrid({ categories }: GalleryGridProps) {
       <div className="mt-12 space-y-14">
         {shown.map((category) => (
           <section key={category.key} aria-labelledby={`cat-${category.key}`}>
-            <h2
+            <h3
               id={`cat-${category.key}`}
               className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
             >
               {category.name}
-            </h2>
+            </h3>
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {category.images.map((image, index) => (
                 <div

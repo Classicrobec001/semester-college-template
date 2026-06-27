@@ -1,4 +1,4 @@
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, telHref } from '../data/siteConfig';
 
 export function Footer() {
   return (
@@ -19,7 +19,7 @@ export function Footer() {
               <div className="mt-4 space-y-2 text-sm text-slate-400">
                 <p>{siteConfig.contact.address}</p>
                 <p>
-                  <a href={`tel:${siteConfig.contact.phone}`} className="transition hover:text-white">
+                  <a href={telHref(siteConfig.contact.phone)} className="transition hover:text-white">
                     {siteConfig.contact.phone}
                   </a>
                 </p>

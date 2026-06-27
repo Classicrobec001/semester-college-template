@@ -22,7 +22,7 @@
   --color-primary: var(--color-brand-600);
   --color-accent: var(--color-brand-800);
 
-  /* Display font — resolves to Bricolage only where --font-bricolage is set (homepage wrapper) */
+  /* Display font for headings — --font-bricolage is set site-wide on <html> in layout.tsx */
   --font-display: var(--font-bricolage), Inter, ui-sans-serif, system-ui, sans-serif;
 
   /* Easing + motion */

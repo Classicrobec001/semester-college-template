@@ -8,8 +8,10 @@
  * components/ui/IconCard.tsx.
  */
 
+import type { IconKey } from '../components/ui/IconCard';
+
 export interface CardItem {
-  icon: string;
+  icon: IconKey;
   title: string;
   description: string;
 }

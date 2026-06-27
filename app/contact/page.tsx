@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { FAQ } from '../../components/FAQ';
-import { siteConfig } from '../../data/siteConfig';
+import { siteConfig, telHref } from '../../data/siteConfig';
 import {
   Label,
   PageHeader,
@@ -59,7 +59,7 @@ const ContactPage = () => {
 
   const contactItems = [
     { icon: MapPin, label: 'Address', value: siteConfig.contact.address, href: undefined },
-    { icon: Phone, label: 'Phone', value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone}` },
+    { icon: Phone, label: 'Phone', value: siteConfig.contact.phone, href: telHref(siteConfig.contact.phone) },
     { icon: Mail, label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` }
   ];
 
