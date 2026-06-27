@@ -4,6 +4,8 @@ export const siteConfig = {
   contact: {
     phone: '[PHONE]',
     email: '[EMAIL]',
-    address: '[ADDRESS]'
+    address: '[ADDRESS]',
+    // WhatsApp: digits only with country code, no "+" or spaces (e.g. 2348012345678).
+    whatsapp: '[PLACEHOLDER_NUMBER]'
   }
 };
