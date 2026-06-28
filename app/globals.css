@@ -18,6 +18,39 @@
   --color-accent-400: oklch(0.792 0.122 222);
   --color-accent-500: oklch(0.704 0.142 228);
 
+  /* ---- Energetic multi-accent system (homepage) ------------------------- */
+  /* Violet/purple ramp (~hue 300) — values, testimonials */
+  --color-violet-50: oklch(0.972 0.016 300);
+  --color-violet-100: oklch(0.940 0.038 300);
+  --color-violet-200: oklch(0.890 0.070 300);
+  --color-violet-500: oklch(0.606 0.214 300);
+  --color-violet-600: oklch(0.548 0.232 300);
+  --color-violet-700: oklch(0.488 0.214 301);
+  --color-violet-800: oklch(0.448 0.176 301);
+
+  /* Coral/orange ramp (~hue 40) — why-choose, warm accents */
+  --color-coral-50: oklch(0.966 0.018 45);
+  --color-coral-100: oklch(0.928 0.046 45);
+  --color-coral-200: oklch(0.872 0.082 43);
+  --color-coral-500: oklch(0.701 0.176 40);
+  --color-coral-600: oklch(0.645 0.184 38);
+  --color-coral-700: oklch(0.558 0.158 36);
+  --color-coral-800: oklch(0.470 0.124 34);
+
+  /* Sunny amber ramp (~hue 80) — highlights, badges */
+  --color-sun-50: oklch(0.978 0.024 90);
+  --color-sun-100: oklch(0.952 0.054 88);
+  --color-sun-200: oklch(0.910 0.092 86);
+  --color-sun-400: oklch(0.842 0.142 85);
+  --color-sun-500: oklch(0.792 0.158 83);
+  --color-sun-700: oklch(0.520 0.110 75);
+  --color-sun-800: oklch(0.450 0.098 72);
+
+  /* Very-light tinted section backgrounds */
+  --color-tint-blue: oklch(0.978 0.012 256);
+  --color-tint-violet: oklch(0.978 0.013 300);
+  --color-tint-coral: oklch(0.980 0.012 45);
+
   /* Legacy aliases so existing primary/accent references resolve under Tailwind v4 */
   --color-primary: var(--color-brand-600);
   --color-accent: var(--color-brand-800);
@@ -28,8 +61,11 @@
   /* Easing + motion */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Brand-tinted shadow for image frames / CTA */
+  /* Soft, single-source depth shadows (no border pairing) */
   --shadow-brand: 0 24px 60px -24px oklch(0.488 0.214 264 / 0.45);
+  --shadow-soft: 0 18px 40px -22px oklch(0.379 0.138 266 / 0.30);
+  --shadow-card: 0 22px 48px -28px oklch(0.379 0.138 266 / 0.38);
+  --shadow-float: 0 14px 30px -16px oklch(0.282 0.088 267 / 0.32);
 }
 
 :root {
@@ -44,8 +80,42 @@
   to   { opacity: 1; transform: none; }
 }
 
+/* Gentle float for hero badges / decorative shapes */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* Staggered rise for grids of cards */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-rise {
     animation: hero-rise 0.8s var(--ease-out-quint) both;
+  }
+  .hero-rise-delay {
+    animation: hero-rise 0.8s var(--ease-out-quint) 0.12s both;
+  }
+  .float-soft {
+    animation: float-soft 6s ease-in-out infinite;
+  }
+  .float-soft-slow {
+    animation: float-soft 8s ease-in-out infinite;
+  }
+  .rise-in {
+    animation: rise-in 0.7s var(--ease-out-quint) both;
+    animation-delay: var(--rise-delay, 0s);
+  }
+}
+
+/* Reduced motion: everything settles instantly, fully visible. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-rise-delay,
+  .rise-in {
+    animation: none;
   }
 }

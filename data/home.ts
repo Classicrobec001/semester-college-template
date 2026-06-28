@@ -43,11 +43,21 @@ export const home = {
     primaryCta: { label: 'Book a Visit', href: '/contact' as const },
     secondaryCta: { label: 'Enquire Now', href: '/contact' as const },
     // TEMPORARY stock photo — swap for a real Semester College hero photo via Cloudinary.
+    // Best results: a single bright, smiling student on a fairly plain background.
     image: {
-      src: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=2000&q=80',
-      alt: 'Semester College students together on campus'
+      src: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=80',
+      alt: 'A confident Semester College student'
     }
   },
+
+  // STATS BAR (sits directly under the hero) ---------------------------------
+  // Short, punchy headline figures — replace with real, verified numbers.
+  heroStats: [
+    { icon: 'users', value: '1,200+', label: 'Students enrolled' },
+    { icon: 'graduation-cap', value: '18:1', label: 'Student–teacher ratio' },
+    { icon: 'sparkles', value: '30+', label: 'Clubs & activities' },
+    { icon: 'award', value: '25+', label: 'Years of excellence' }
+  ] as { icon: CardItem['icon']; value: string; label: string }[],
 
   // 2. INTRODUCTION ----------------------------------------------------------
   intro: {
@@ -56,8 +66,8 @@ export const home = {
       'Semester College is an all-through school educating students from primary through post-secondary education on one connected campus. We combine rigorous academics with genuine care, helping every learner grow in confidence, character, and curiosity. Whether your child is just starting school or preparing for university and beyond, they will find a place to belong here.',
     // TEMPORARY stock photo — swap via Cloudinary.
     image: {
-      src: 'https://images.unsplash.com/photo-1774600787271-86f8f714c410?auto=format&fit=crop&w=1200&q=80',
-      alt: 'The Semester College campus'
+      src: 'https://images.unsplash.com/photo-1758270705518-b61b40527e76?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Semester College students learning together on campus'
     }
   },
 
@@ -74,8 +84,8 @@ export const home = {
     intro: 'A few of the things that set our school apart.',
     // TEMPORARY stock photo — swap via Cloudinary.
     image: {
-      src: 'https://images.unsplash.com/photo-1758270704524-596810e891b5?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Students working together in class at Semester College'
+      src: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Students working together in a small group at Semester College'
     },
     items: [
       {
@@ -112,8 +122,8 @@ export const home = {
       'Modern, well-equipped facilities support every part of school life — from science to sport to the arts.',
     // TEMPORARY stock photo — swap via Cloudinary.
     image: {
-      src: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80',
-      alt: 'Inside the Semester College library'
+      src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Students studying together in the Semester College library'
     },
     items: [
       {
