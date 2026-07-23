@@ -44,7 +44,7 @@ export function GalleryGrid({ categories }: GalleryGridProps) {
           <section key={category.key} aria-labelledby={`cat-${category.key}`}>
             <h3
               id={`cat-${category.key}`}
-              className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
+              className="font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-3xl"
             >
               {category.name}
             </h3>
@@ -52,7 +52,7 @@ export function GalleryGrid({ categories }: GalleryGridProps) {
               {category.images.map((image, index) => (
                 <div
                   key={index}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-900/5"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100 shadow-soft"
                 >
                   <Image
                     src={image.src}

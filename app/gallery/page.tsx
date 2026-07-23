@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import { Play } from 'lucide-react';
 import { galleryPage } from '../../data/gallery';
 import { GalleryGrid } from '../../components/GalleryGrid';
-import { Label, PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
+import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
+import { Highlight, HL, lastWord } from '../../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Gallery | Semester College',
@@ -13,26 +14,32 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <div>
+    <div className="overflow-x-clip">
       {/* Page header */}
       <PageHeader title={galleryPage.header.title} subtitle={galleryPage.header.subtitle} />
 
       {/* Filterable photo categories */}
       <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
-          <Label>Photos</Label>
-          <h2 className={`mt-4 mb-10 ${headingClass}`}>Explore the gallery</h2>
+          <h2 className={`mb-10 ${headingClass}`}>
+            <Highlight text="Explore the gallery" word="gallery" className={HL.blue} />
+          </h2>
           <GalleryGrid categories={galleryPage.categories} />
         </div>
       </section>
 
       {/* Video highlights — finished posters with play buttons */}
-      <section className="bg-slate-50">
+      <section className="bg-tint-violet">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
-            <Label>Video</Label>
-            <h2 className={`mt-4 ${headingClass}`}>{galleryPage.videos.heading}</h2>
-            <p className="mt-4 leading-7 text-slate-600">{galleryPage.videos.intro}</p>
+            <h2 className={headingClass}>
+              <Highlight
+                text={galleryPage.videos.heading}
+                word={lastWord(galleryPage.videos.heading)}
+                className={HL.violet}
+              />
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">{galleryPage.videos.intro}</p>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {galleryPage.videos.items.map((video) => (
@@ -40,7 +47,7 @@ export default function GalleryPage() {
                 key={video.title}
                 type="button"
                 aria-label={`Play video: ${video.title}`}
-                className="group relative block aspect-video w-full overflow-hidden rounded-2xl ring-1 ring-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                className="group relative block aspect-video w-full overflow-hidden rounded-[2rem] shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
               >
                 <Image
                   src={video.poster.src}

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode, CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import {
   MapPin,
@@ -10,13 +10,22 @@ import {
   Sparkles,
   Star,
   GraduationCap,
-  Quote,
-  CalendarDays
+  Quote
 } from 'lucide-react';
 import { home } from '../data/home';
 import { siteConfig, telHref } from '../data/siteConfig';
 import { ICONS, type IconKey } from '../components/ui/IconCard';
 import { containerClass, headingClass } from '../components/ui/Section';
+import {
+  type Accent,
+  CHIP,
+  HL,
+  TAG,
+  CYCLE,
+  primaryPill,
+  ghostPill,
+  Highlight
+} from '../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Semester College | Learning for every stage of life',
@@ -26,74 +35,6 @@ export const metadata: Metadata = {
 
 function iconFor(key: IconKey) {
   return ICONS[key] ?? Sparkles;
-}
-
-/* ---- Energetic accent system -------------------------------------------- */
-type Accent = 'blue' | 'violet' | 'coral' | 'sun';
-
-/** Icon chip on a light tint — accent glyphs verified ≥3:1 on each tint. */
-const CHIP: Record<Accent, string> = {
-  blue: 'bg-brand-50 text-brand-600',
-  violet: 'bg-violet-50 text-violet-600',
-  coral: 'bg-coral-50 text-coral-700',
-  sun: 'bg-sun-50 text-sun-700'
-};
-
-/** Heading-keyword colour — used only on large display text (≥3:1 on white). */
-const HL: Record<Accent, string> = {
-  blue: 'text-brand-600',
-  violet: 'text-violet-600',
-  coral: 'text-coral-700',
-  sun: 'text-sun-700'
-};
-
-/** Tag pill — dark accent text on a light tint, ≥4.5:1 for small text. */
-const TAG: Record<Accent, string> = {
-  blue: 'bg-brand-50 text-brand-700',
-  violet: 'bg-violet-50 text-violet-800',
-  coral: 'bg-coral-50 text-coral-800',
-  sun: 'bg-sun-50 text-sun-800'
-};
-
-const DOT: Record<Accent, string> = {
-  blue: 'bg-brand-500',
-  violet: 'bg-violet-500',
-  coral: 'bg-coral-500',
-  sun: 'bg-sun-500'
-};
-
-const CYCLE: Accent[] = ['blue', 'violet', 'coral', 'sun'];
-
-/* ---- Shared local atoms (homepage only) --------------------------------- */
-const primaryPill =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 text-base font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
-
-const ghostPill =
-  'inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-200 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 transition hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2';
-
-/** Highlights the first occurrence of `word` inside `text` with an accent colour. */
-function Highlight({ text, word, className }: { text: string; word: string; className: string }) {
-  const i = text.toLowerCase().indexOf(word.toLowerCase());
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <span className={className}>{text.slice(i, i + word.length)}</span>
-      {text.slice(i + word.length)}
-    </>
-  );
-}
-
-/** Pill kicker — a small rounded chip with a coloured dot. */
-function Kicker({ accent, children }: { accent: Accent; children: ReactNode }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${TAG[accent]}`}
-    >
-      <span className={`h-2 w-2 rounded-full ${DOT[accent]}`} />
-      {children}
-    </span>
-  );
 }
 
 export default function Home() {
@@ -111,20 +52,16 @@ export default function Home() {
         <div className={`${containerClass} grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[1.05fr_minmax(0,0.95fr)] lg:gap-8 lg:py-24`}>
           {/* copy */}
           <div className="hero-rise max-w-xl">
-            <Kicker accent="sun">Welcome to Semester College</Kicker>
-            <h1 className="mt-6 font-display text-[clamp(2.5rem,5.6vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.02em] text-slate-900 [text-wrap:balance]">
+            <h1 className="font-display text-[clamp(2.5rem,5.6vw,4.25rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-slate-900 [text-wrap:balance]">
               <Highlight text={home.hero.tagline} word="every stage" className={HL.coral} />
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600 [text-wrap:pretty]">
               {home.hero.valueStatement}
             </p>
-            <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-9">
               <Link href={home.hero.primaryCta.href} className={primaryPill}>
                 {home.hero.primaryCta.label}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href={home.hero.secondaryCta.href} className={ghostPill}>
-                {home.hero.secondaryCta.label}
               </Link>
             </div>
 
@@ -169,7 +106,7 @@ export default function Home() {
             </div>
 
             {/* floating badge — enrolment */}
-            <div className="float-soft absolute -left-4 top-8 flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-3 shadow-float backdrop-blur sm:-left-8">
+            <div className="float-soft absolute -left-4 top-8 flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 shadow-float backdrop-blur sm:-left-8">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               <span className="text-sm font-semibold text-slate-800">Now enrolling 2026/27</span>
             </div>
@@ -207,7 +144,7 @@ export default function Home() {
                     <div className="font-display text-2xl font-extrabold tracking-tight text-slate-900">
                       {stat.value}
                     </div>
-                    <div className="mt-0.5 text-sm leading-snug text-slate-600">{stat.label}</div>
+                    <div className="mt-1 text-sm leading-snug text-slate-600">{stat.label}</div>
                   </div>
                 </div>
               );
@@ -221,8 +158,7 @@ export default function Home() {
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
-              <Kicker accent="blue">About the school</Kicker>
-              <h2 className={`mt-5 ${headingClass}`}>
+              <h2 className={headingClass}>
                 <Highlight text={home.intro.heading} word="we are" className={HL.blue} />
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 [text-wrap:pretty]">
@@ -256,8 +192,7 @@ export default function Home() {
       <section className="bg-tint-violet">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
-            <Kicker accent="violet">What we stand for</Kicker>
-            <h2 className={`mt-5 ${headingClass}`}>
+            <h2 className={headingClass}>
               <Highlight text={home.values.heading} word="core values" className={HL.violet} />
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{home.values.intro}</p>
@@ -308,8 +243,7 @@ export default function Home() {
               </div>
             </div>
             <div className="min-w-0">
-              <Kicker accent="coral">Why Semester College</Kicker>
-              <h2 className={`mt-5 ${headingClass}`}>
+              <h2 className={headingClass}>
                 <Highlight text={home.whyChooseUs.heading} word="choose" className={HL.coral} />
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.whyChooseUs.intro}</p>
@@ -319,7 +253,7 @@ export default function Home() {
                   const Icon = iconFor(item.icon);
                   return (
                     <li key={item.title} className="flex gap-4">
-                      <span className={`mt-0.5 grid h-11 w-11 flex-none place-items-center rounded-2xl ${CHIP[accent]}`}>
+                      <span className={`mt-1 grid h-11 w-11 flex-none place-items-center rounded-2xl ${CHIP[accent]}`}>
                         <Icon className="h-5 w-5" />
                       </span>
                       <div className="min-w-0">
@@ -340,8 +274,7 @@ export default function Home() {
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="min-w-0">
-              <Kicker accent="blue">Campus &amp; facilities</Kicker>
-              <h2 className={`mt-5 ${headingClass}`}>
+              <h2 className={headingClass}>
                 <Highlight text={home.facilities.heading} word="learning" className={HL.blue} />
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.facilities.intro}</p>
@@ -390,8 +323,7 @@ export default function Home() {
       <section className="bg-white">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
-            <Kicker accent="sun">By the numbers</Kicker>
-            <h2 className={`mt-5 ${headingClass}`}>
+            <h2 className={headingClass}>
               <Highlight text={home.achievements.heading} word="achievement" className={HL.sun} />
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{home.achievements.intro}</p>
@@ -422,8 +354,7 @@ export default function Home() {
       <section className="bg-tint-violet">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
-            <Kicker accent="violet">Community</Kicker>
-            <h2 className={`mt-5 ${headingClass}`}>
+            <h2 className={headingClass}>
               <Highlight text={home.testimonials.heading} word="community" className={HL.violet} />
             </h2>
           </div>
@@ -458,44 +389,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. NEWS & EVENTS — cards with coloured category pills */}
-      <section className="bg-white">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="max-w-2xl">
-            <Kicker accent="coral">Stay in the loop</Kicker>
-            <h2 className={`mt-5 ${headingClass}`}>
-              <Highlight text={home.news.heading} word="news & events" className={HL.coral} />
-            </h2>
-          </div>
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {home.news.items.map((item, i) => {
-              const accent: Accent =
-                item.tag === 'Sports' ? 'coral' : item.tag === 'Events' ? 'violet' : 'blue';
-              return (
-                <article
-                  key={i}
-                  className="flex h-full flex-col rounded-3xl bg-white p-7 shadow-soft transition hover:-translate-y-1.5 hover:shadow-card"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${TAG[accent]}`}>
-                      <span className={`h-1.5 w-1.5 rounded-full ${DOT[accent]}`} />
-                      {item.tag}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      {item.date}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold leading-snug text-slate-900">{item.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{item.excerpt}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. CONTACT CTA — the bold colour block */}
+      {/* 9. CONTACT CTA — the bold colour block */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-700 via-brand-700 to-violet-700">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="float-soft absolute -right-10 -top-10 h-56 w-56 rounded-full bg-coral-500/25 blur-2xl" />
@@ -504,15 +398,14 @@ export default function Home() {
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="min-w-0">
-              <Kicker accent="sun">Visit us</Kicker>
-              <h2 className="mt-5 font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold tracking-[-0.02em] text-white [text-wrap:balance]">
+              <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white [text-wrap:balance]">
                 <Highlight text={home.contactCta.heading} word="for yourself" className="text-sun-400" />
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-brand-100">{home.contactCta.body}</p>
               <div className="mt-9">
                 <Link
                   href={home.contactCta.cta.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-brand-700 shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-base font-semibold text-brand-700 shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700"
                 >
                   {home.contactCta.cta.label}
                   <ArrowRight className="h-4 w-4" />
@@ -547,7 +440,7 @@ export default function Home() {
                   <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-white/15 text-white">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <dd className="pt-1.5 leading-7">{node}</dd>
+                  <dd className="pt-2 leading-7">{node}</dd>
                 </div>
               ))}
             </dl>

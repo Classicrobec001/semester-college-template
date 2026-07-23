@@ -40,8 +40,7 @@ export const home = {
     tagline: 'Learning for every stage of life',
     valueStatement:
       'A welcoming all-through school where students from their very first classroom to their final qualification are challenged, supported, and prepared for whatever comes next.',
-    primaryCta: { label: 'Book a Visit', href: '/contact' as const },
-    secondaryCta: { label: 'Enquire Now', href: '/contact' as const },
+    primaryCta: { label: 'Enquire Now', href: '/contact' as const },
     // TEMPORARY stock photo — swap for a real Semester College hero photo via Cloudinary.
     // Best results: a single bright, smiling student on a fairly plain background.
     image: {

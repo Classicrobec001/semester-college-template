@@ -9,8 +9,7 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Facilities', href: '/facilities' },
   { label: 'Achievements', href: '/achievements' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Contact', href: '/contact' }
+  { label: 'Gallery', href: '/gallery' }
 ] as const;
 
 export function Header() {
@@ -25,7 +24,7 @@ export function Header() {
           </Link>
         </div>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-8 md:flex">
           {navLinks.map((item) => (
             <Link
               key={item.href}
@@ -36,6 +35,13 @@ export function Header() {
             </Link>
           ))}
         </nav>
+
+        <Link
+          href="/contact"
+          className="hidden items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 md:inline-flex"
+        >
+          Enquire Now
+        </Link>
 
         <div className="md:hidden">
           <Button
@@ -70,6 +76,13 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-2 block rounded-full bg-brand-600 px-4 py-3 text-center text-base font-semibold text-white transition hover:bg-brand-700"
+            >
+              Enquire Now
+            </Link>
           </div>
         </div>
       ) : null}

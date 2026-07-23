@@ -64,7 +64,7 @@
   /* Soft, single-source depth shadows (no border pairing) */
   --shadow-brand: 0 24px 60px -24px oklch(0.488 0.214 264 / 0.45);
   --shadow-soft: 0 18px 40px -22px oklch(0.379 0.138 266 / 0.30);
-  --shadow-card: 0 22px 48px -28px oklch(0.379 0.138 266 / 0.38);
+  --shadow-card: 0 16px 36px -26px oklch(0.379 0.138 266 / 0.22);
   --shadow-float: 0 14px 30px -16px oklch(0.282 0.088 267 / 0.32);
 }
 

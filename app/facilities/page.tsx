@@ -2,7 +2,8 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { Play } from 'lucide-react';
 import { facilitiesPage } from '../../data/facilities';
-import { Label, PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
+import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
+import { Highlight, HL, lastWord } from '../../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Our Facilities | Semester College',
@@ -12,21 +13,26 @@ export const metadata: Metadata = {
 
 export default function FacilitiesPage() {
   return (
-    <div>
+    <div className="overflow-x-clip">
       {/* 1. Page header */}
       <PageHeader title={facilitiesPage.header.title} subtitle={facilitiesPage.header.subtitle} />
 
       {/* 2. Facilities grid — image-forward cards */}
       <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
-          <Label>Campus &amp; facilities</Label>
-          <h2 className={`mt-4 ${headingClass}`}>{facilitiesPage.intro.heading}</h2>
+          <h2 className={headingClass}>
+            <Highlight
+              text={facilitiesPage.intro.heading}
+              word={lastWord(facilitiesPage.intro.heading)}
+              className={HL.blue}
+            />
+          </h2>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
             {facilitiesPage.items.map((facility) => (
               <article
                 key={facility.title}
-                className="group overflow-hidden rounded-2xl ring-1 ring-slate-200 transition hover:ring-slate-300"
+                className="group overflow-hidden rounded-3xl bg-white shadow-soft transition hover:-translate-y-1.5 hover:shadow-card"
               >
                 <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
                   <Image
@@ -47,19 +53,24 @@ export default function FacilitiesPage() {
         </div>
       </section>
 
-      {/* 3. Video tour */}
-      <section className="bg-slate-50">
+      {/* 3. Video tour — soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
-            <Label>Video tour</Label>
-            <h2 className={`mt-4 ${headingClass}`}>{facilitiesPage.videoTour.heading}</h2>
-            <p className="mt-4 leading-7 text-slate-600">{facilitiesPage.videoTour.caption}</p>
+            <h2 className={headingClass}>
+              <Highlight
+                text={facilitiesPage.videoTour.heading}
+                word={lastWord(facilitiesPage.videoTour.heading)}
+                className={HL.coral}
+              />
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-600">{facilitiesPage.videoTour.caption}</p>
           </div>
 
           <button
             type="button"
             aria-label="Play the Semester College campus tour video"
-            className="group relative mt-10 block aspect-video w-full overflow-hidden rounded-2xl ring-1 ring-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="group relative mt-10 block aspect-video w-full overflow-hidden rounded-[2rem] shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
           >
             <Image
               src={facilitiesPage.videoTour.poster.src}
