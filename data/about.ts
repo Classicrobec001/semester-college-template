@@ -52,7 +52,7 @@ export const about = {
   principal: {
     heading: 'A message from our Principal',
     image: {
-      src: 'https://images.unsplash.com/photo-1590086782957-93c06ef21604?auto=format&fit=crop&w=900&q=80',
+      src: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80',
       alt: 'Portrait of the Semester College Principal (sample photo)'
     },
     message: [

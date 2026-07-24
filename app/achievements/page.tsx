@@ -3,7 +3,7 @@ import { Trophy, Medal, Award, GraduationCap, Quote, type LucideIcon } from 'luc
 import { achievementsPage } from '../../data/achievements';
 import type { AwardItem } from '../../data/achievements';
 import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { type Accent, Highlight, HL, TAG, CHIP, CYCLE, lastWord } from '../../components/ui/theme';
+import { type Accent, HL, TAG, CHIP, CYCLE } from '../../components/ui/theme';
 
 function AwardCard({ icon: Icon, item, accent }: { icon: LucideIcon; item: AwardItem; accent: Accent }) {
   return (
@@ -30,15 +30,11 @@ export default function AchievementsPage() {
       {/* 1. Page header */}
       <PageHeader title={achievementsPage.header.title} subtitle={achievementsPage.header.subtitle} />
 
-      {/* 2. Competition awards — soft blue field */}
-      <section className="bg-tint-blue">
+      {/* 2. Competition awards — white (separates from the blue page header) */}
+      <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
           <h2 className={headingClass}>
-            <Highlight
-              text={achievementsPage.competitions.heading}
-              word={lastWord(achievementsPage.competitions.heading)}
-              className={HL.blue}
-            />
+            {achievementsPage.competitions.heading}
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {achievementsPage.competitions.items.map((item, index) => (
@@ -53,11 +49,7 @@ export default function AchievementsPage() {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={achievementsPage.examResults.heading}
-                word={lastWord(achievementsPage.examResults.heading)}
-                className={HL.coral}
-              />
+              {achievementsPage.examResults.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{achievementsPage.examResults.intro}</p>
           </div>
@@ -78,15 +70,11 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* 4. Alumni success stories — quote cards on soft violet */}
-      <section className="bg-tint-violet">
+      {/* 4. Alumni success stories — quote cards on soft blue */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <h2 className={headingClass}>
-            <Highlight
-              text={achievementsPage.alumni.heading}
-              word={lastWord(achievementsPage.alumni.heading)}
-              className={HL.violet}
-            />
+            {achievementsPage.alumni.heading}
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {achievementsPage.alumni.items.map((item, index) => {
@@ -121,11 +109,7 @@ export default function AchievementsPage() {
       <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
           <h2 className={headingClass}>
-            <Highlight
-              text={achievementsPage.sports.heading}
-              word={lastWord(achievementsPage.sports.heading)}
-              className={HL.coral}
-            />
+            {achievementsPage.sports.heading}
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {achievementsPage.sports.items.map((item, index) => (
@@ -139,11 +123,7 @@ export default function AchievementsPage() {
       <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <h2 className={headingClass}>
-            <Highlight
-              text={achievementsPage.academics.heading}
-              word={lastWord(achievementsPage.academics.heading)}
-              className={HL.sun}
-            />
+            {achievementsPage.academics.heading}
           </h2>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {achievementsPage.academics.items.map((item, index) => (

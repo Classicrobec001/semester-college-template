@@ -5,7 +5,7 @@ import { coreValues } from '../../data/values';
 import { IconCard } from '../../components/ui/IconCard';
 import { FAQ } from '../../components/FAQ';
 import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { Highlight, HL, TAG, CYCLE, lastWord } from '../../components/ui/theme';
+import { TAG, CYCLE } from '../../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'About Semester College | Our History, Mission & Leadership',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Sample campus photo — swap for a real Semester College photo via Cloudinary.
 const historyImage = {
-  src: 'https://images.unsplash.com/photo-1774600787271-86f8f714c410?auto=format&fit=crop&w=1200&q=80',
+  src: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1200&q=80',
   alt: 'The Semester College campus'
 };
 
@@ -31,7 +31,7 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
               <h2 className={headingClass}>
-                <Highlight text={about.history.heading} word={lastWord(about.history.heading)} className={HL.blue} />
+                {about.history.heading}
               </h2>
               <div className="mt-6 space-y-5 text-lg leading-8 text-slate-600 [text-wrap:pretty]">
                 {about.history.paragraphs.map((paragraph, index) => (
@@ -41,7 +41,7 @@ export default function AboutPage() {
             </div>
             <div className="relative mx-auto w-full max-w-md">
               <div aria-hidden className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-sun-100" />
-              <div aria-hidden className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-violet-200/70" />
+              <div aria-hidden className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-brand-200/70" />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
                 <Image
                   src={historyImage.src}
@@ -56,22 +56,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Mission & vision — soft violet field */}
-      <section className="bg-tint-violet">
+      {/* 3. Mission & vision — soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={about.missionVision.heading}
-                word={lastWord(about.missionVision.heading)}
-                className={HL.violet}
-              />
+              {about.missionVision.heading}
             </h2>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {[about.missionVision.mission, about.missionVision.vision].map((card, i) => (
+            {[about.missionVision.mission, about.missionVision.vision].map((card) => (
               <div key={card.title} className="rounded-3xl bg-white p-8 shadow-soft">
-                <h3 className={`text-xl font-bold ${i === 0 ? HL.blue : HL.violet}`}>{card.title}</h3>
+                <h3 className="text-xl font-bold text-slate-900">{card.title}</h3>
                 <p className="mt-3 leading-8 text-slate-600">{card.body}</p>
               </div>
             ))}
@@ -84,11 +80,11 @@ export default function AboutPage() {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight text={about.values.heading} word={lastWord(about.values.heading)} className={HL.blue} />
+              {about.values.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{about.values.intro}</p>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {coreValues.map((value, i) => (
               <IconCard key={value.title} {...value} accent={CYCLE[i % CYCLE.length]} />
             ))}
@@ -101,11 +97,7 @@ export default function AboutPage() {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={about.principal.heading}
-                word={lastWord(about.principal.heading)}
-                className={HL.coral}
-              />
+              {about.principal.heading}
             </h2>
           </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
@@ -141,15 +133,11 @@ export default function AboutPage() {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={about.accreditation.heading}
-                word={lastWord(about.accreditation.heading)}
-                className={HL.sun}
-              />
+              {about.accreditation.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{about.accreditation.intro}</p>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-12 flex flex-wrap gap-3">
             {about.accreditation.affiliations.map((name, i) => (
               <span
                 key={name}
@@ -162,15 +150,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. FAQ — soft violet field */}
-      <section className="bg-tint-violet">
+      {/* 7. FAQ — soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="mx-auto max-w-3xl">
             <h2 className={headingClass}>
-              <Highlight text={about.faq.heading} word={lastWord(about.faq.heading)} className={HL.violet} />
+              {about.faq.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{about.faq.intro}</p>
-            <div className="mt-8">
+            <div className="mt-12">
               <FAQ />
             </div>
           </div>

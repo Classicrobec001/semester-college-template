@@ -4,7 +4,6 @@ import { Play } from 'lucide-react';
 import { galleryPage } from '../../data/gallery';
 import { GalleryGrid } from '../../components/GalleryGrid';
 import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { Highlight, HL, lastWord } from '../../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Gallery | Semester College',
@@ -21,27 +20,23 @@ export default function GalleryPage() {
       {/* Filterable photo categories */}
       <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
-          <h2 className={`mb-10 ${headingClass}`}>
-            <Highlight text="Explore the gallery" word="gallery" className={HL.blue} />
+          <h2 className={`mb-12 ${headingClass}`}>
+            Explore the gallery
           </h2>
           <GalleryGrid categories={galleryPage.categories} />
         </div>
       </section>
 
       {/* Video highlights — finished posters with play buttons */}
-      <section className="bg-tint-violet">
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={galleryPage.videos.heading}
-                word={lastWord(galleryPage.videos.heading)}
-                className={HL.violet}
-              />
+              {galleryPage.videos.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{galleryPage.videos.intro}</p>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {galleryPage.videos.items.map((video) => (
               <button
                 key={video.title}
@@ -62,7 +57,7 @@ export default function GalleryPage() {
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </span>
-                <span className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-950/70 to-transparent p-4 text-left text-sm font-semibold text-white">
+                <span className="absolute bottom-0 left-0 right-0 bg-slate-950/60 p-4 text-left text-sm font-semibold text-white">
                   {video.title}
                 </span>
               </button>

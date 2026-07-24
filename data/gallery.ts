@@ -96,7 +96,7 @@ export const galleryPage = {
       {
         title: 'Campus tour',
         poster: {
-          src: 'https://images.unsplash.com/photo-1774600787271-86f8f714c410?auto=format&fit=crop&w=1200&q=80',
+          src: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1200&q=80',
           alt: 'The Semester College campus'
         }
       },

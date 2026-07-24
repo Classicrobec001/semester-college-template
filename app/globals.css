@@ -19,15 +19,6 @@
   --color-accent-500: oklch(0.704 0.142 228);
 
   /* ---- Energetic multi-accent system (homepage) ------------------------- */
-  /* Violet/purple ramp (~hue 300) — values, testimonials */
-  --color-violet-50: oklch(0.972 0.016 300);
-  --color-violet-100: oklch(0.940 0.038 300);
-  --color-violet-200: oklch(0.890 0.070 300);
-  --color-violet-500: oklch(0.606 0.214 300);
-  --color-violet-600: oklch(0.548 0.232 300);
-  --color-violet-700: oklch(0.488 0.214 301);
-  --color-violet-800: oklch(0.448 0.176 301);
-
   /* Coral/orange ramp (~hue 40) — why-choose, warm accents */
   --color-coral-50: oklch(0.966 0.018 45);
   --color-coral-100: oklch(0.928 0.046 45);
@@ -48,7 +39,6 @@
 
   /* Very-light tinted section backgrounds */
   --color-tint-blue: oklch(0.978 0.012 256);
-  --color-tint-violet: oklch(0.978 0.013 300);
   --color-tint-coral: oklch(0.980 0.012 45);
 
   /* Legacy aliases so existing primary/accent references resolve under Tailwind v4 */
@@ -93,6 +83,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   .hero-rise {
     animation: hero-rise 0.8s var(--ease-out-quint) both;
   }

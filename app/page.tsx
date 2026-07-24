@@ -16,16 +16,7 @@ import { home } from '../data/home';
 import { siteConfig, telHref } from '../data/siteConfig';
 import { ICONS, type IconKey } from '../components/ui/IconCard';
 import { containerClass, headingClass } from '../components/ui/Section';
-import {
-  type Accent,
-  CHIP,
-  HL,
-  TAG,
-  CYCLE,
-  primaryPill,
-  ghostPill,
-  Highlight
-} from '../components/ui/theme';
+import { type Accent, CHIP, HL, TAG, CYCLE, primaryPill, ghostPill } from '../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Semester College | Learning for every stage of life',
@@ -42,18 +33,11 @@ export default function Home() {
     <div className="overflow-x-clip">
       {/* 1. HERO — bright, cut-out student on a coloured disc with floating depth */}
       <section className="relative isolate overflow-hidden bg-tint-blue">
-        {/* decorative floating shapes */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="float-soft absolute -left-16 top-24 h-44 w-44 rounded-full bg-violet-200/50 blur-2xl" />
-          <div className="float-soft-slow absolute right-[8%] top-10 h-28 w-28 rounded-full bg-sun-200/60 blur-xl" />
-          <div className="float-soft absolute -right-10 bottom-16 h-52 w-52 rounded-full bg-coral-100/70 blur-2xl" />
-        </div>
-
         <div className={`${containerClass} grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[1.05fr_minmax(0,0.95fr)] lg:gap-8 lg:py-24`}>
           {/* copy */}
           <div className="hero-rise max-w-xl">
             <h1 className="font-display text-[clamp(2.5rem,5.6vw,4.25rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-slate-900 [text-wrap:balance]">
-              <Highlight text={home.hero.tagline} word="every stage" className={HL.coral} />
+              {home.hero.tagline}
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600 [text-wrap:pretty]">
               {home.hero.valueStatement}
@@ -68,7 +52,7 @@ export default function Home() {
             {/* trust row */}
             <div className="mt-10 flex items-center gap-4">
               <div className="flex -space-x-3">
-                {(['blue', 'violet', 'coral', 'sun'] as Accent[]).map((a, i) => (
+                {(['blue', 'coral', 'sun', 'blue'] as Accent[]).map((a, i) => (
                   <span
                     key={a}
                     className={`grid h-10 w-10 place-items-center rounded-full border-2 border-tint-blue text-sm font-bold ${CHIP[a]}`}
@@ -92,7 +76,7 @@ export default function Home() {
           <div className="hero-rise-delay relative mx-auto w-full max-w-md">
             <div
               aria-hidden
-              className="absolute left-1/2 top-1/2 -z-10 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-violet-200 via-brand-100 to-coral-100"
+              className="absolute left-1/2 top-1/2 -z-10 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-200"
             />
             <div className="relative aspect-[4/5] -rotate-2 overflow-hidden rounded-[2.5rem] shadow-card">
               <Image
@@ -159,7 +143,7 @@ export default function Home() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
               <h2 className={headingClass}>
-                <Highlight text={home.intro.heading} word="we are" className={HL.blue} />
+                {home.intro.heading}
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 [text-wrap:pretty]">
                 {home.intro.body}
@@ -172,7 +156,7 @@ export default function Home() {
               />
               <div
                 aria-hidden
-                className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-violet-200/70"
+                className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-brand-200/70"
               />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
                 <Image
@@ -188,12 +172,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. CORE VALUES — colourful, staggered cards on a soft violet field */}
-      <section className="bg-tint-violet">
+      {/* 4. CORE VALUES — colourful, staggered cards on a soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight text={home.values.heading} word="core values" className={HL.violet} />
+              {home.values.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{home.values.intro}</p>
           </div>
@@ -244,7 +228,7 @@ export default function Home() {
             </div>
             <div className="min-w-0">
               <h2 className={headingClass}>
-                <Highlight text={home.whyChooseUs.heading} word="choose" className={HL.coral} />
+                {home.whyChooseUs.heading}
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.whyChooseUs.intro}</p>
               <ul className="mt-8 space-y-5">
@@ -275,7 +259,7 @@ export default function Home() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="min-w-0">
               <h2 className={headingClass}>
-                <Highlight text={home.facilities.heading} word="learning" className={HL.blue} />
+                {home.facilities.heading}
               </h2>
               <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.facilities.intro}</p>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -303,7 +287,7 @@ export default function Home() {
             <div className="relative mx-auto w-full max-w-md">
               <div
                 aria-hidden
-                className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-violet-200/60"
+                className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-brand-200/60"
               />
               <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] shadow-card">
                 <Image
@@ -324,7 +308,7 @@ export default function Home() {
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight text={home.achievements.heading} word="achievement" className={HL.sun} />
+              {home.achievements.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{home.achievements.intro}</p>
           </div>
@@ -350,12 +334,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS — quote cards on a soft violet field */}
-      <section className="bg-tint-violet">
+      {/* 8. TESTIMONIALS — quote cards on a soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight text={home.testimonials.heading} word="community" className={HL.violet} />
+              {home.testimonials.heading}
             </h2>
           </div>
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -390,16 +374,12 @@ export default function Home() {
       </section>
 
       {/* 9. CONTACT CTA — the bold colour block */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-700 via-brand-700 to-violet-700">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="float-soft absolute -right-10 -top-10 h-56 w-56 rounded-full bg-coral-500/25 blur-2xl" />
-          <div className="float-soft-slow absolute left-[12%] bottom-0 h-40 w-40 rounded-full bg-sun-400/20 blur-2xl" />
-        </div>
+      <section className="relative isolate overflow-hidden bg-brand-700">
         <div className={`${containerClass} py-20 lg:py-28`}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="min-w-0">
               <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white [text-wrap:balance]">
-                <Highlight text={home.contactCta.heading} word="for yourself" className="text-sun-400" />
+                {home.contactCta.heading}
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-brand-100">{home.contactCta.body}</p>
               <div className="mt-9">

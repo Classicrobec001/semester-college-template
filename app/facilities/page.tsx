@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Play } from 'lucide-react';
 import { facilitiesPage } from '../../data/facilities';
 import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { Highlight, HL, lastWord } from '../../components/ui/theme';
 
 export const metadata: Metadata = {
   title: 'Our Facilities | Semester College',
@@ -21,11 +20,7 @@ export default function FacilitiesPage() {
       <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
           <h2 className={headingClass}>
-            <Highlight
-              text={facilitiesPage.intro.heading}
-              word={lastWord(facilitiesPage.intro.heading)}
-              className={HL.blue}
-            />
+            {facilitiesPage.intro.heading}
           </h2>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
@@ -58,11 +53,7 @@ export default function FacilitiesPage() {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight
-                text={facilitiesPage.videoTour.heading}
-                word={lastWord(facilitiesPage.videoTour.heading)}
-                className={HL.coral}
-              />
+              {facilitiesPage.videoTour.heading}
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{facilitiesPage.videoTour.caption}</p>
           </div>
@@ -70,7 +61,7 @@ export default function FacilitiesPage() {
           <button
             type="button"
             aria-label="Play the Semester College campus tour video"
-            className="group relative mt-10 block aspect-video w-full overflow-hidden rounded-[2rem] shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+            className="group relative mt-12 block aspect-video w-full overflow-hidden rounded-[2rem] shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
           >
             <Image
               src={facilitiesPage.videoTour.poster.src}

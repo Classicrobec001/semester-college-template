@@ -5,7 +5,7 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 import { FAQ } from '../../components/FAQ';
 import { siteConfig, telHref } from '../../data/siteConfig';
 import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { type Accent, Highlight, HL, CHIP, CYCLE, lastWord, primaryPill } from '../../components/ui/theme';
+import { type Accent, CHIP, primaryPill } from '../../components/ui/theme';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -53,7 +53,7 @@ const ContactPage = () => {
 
   const contactItems: { icon: typeof MapPin; label: string; value: string; href?: string; accent: Accent }[] = [
     { icon: MapPin, label: 'Address', value: siteConfig.contact.address, href: undefined, accent: 'blue' },
-    { icon: Phone, label: 'Phone', value: siteConfig.contact.phone, href: telHref(siteConfig.contact.phone), accent: 'violet' },
+    { icon: Phone, label: 'Phone', value: siteConfig.contact.phone, href: telHref(siteConfig.contact.phone), accent: 'sun' },
     { icon: Mail, label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}`, accent: 'coral' }
   ];
 
@@ -62,20 +62,20 @@ const ContactPage = () => {
       {/* Page header */}
       <PageHeader title="Get in Touch" subtitle="We'd love to hear from you — send us a message or arrange a visit." />
 
-      {/* Contact details + form — soft blue field, form in a white card */}
-      <section className="bg-tint-blue">
+      {/* Contact details + form — white (separates from the blue page header) */}
+      <section className="bg-white">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
             {/* Details */}
             <div className="min-w-0">
               <h2 className={headingClass}>
-                <Highlight text="Contact information" word="information" className={HL.blue} />
+                Contact information
               </h2>
               <p className="mt-4 text-lg leading-8 text-slate-600">
                 Get in touch through any of these channels — our admissions team is happy to help.
               </p>
 
-              <dl className="mt-8 space-y-5">
+              <dl className="mt-12 space-y-5">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -101,7 +101,7 @@ const ContactPage = () => {
               </dl>
 
               {/* WhatsApp */}
-              <div className="mt-8">
+              <div className="mt-12">
                 <a
                   href={`https://wa.me/${siteConfig.contact.whatsapp}`}
                   target="_blank"
@@ -205,12 +205,12 @@ const ContactPage = () => {
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="max-w-2xl">
             <h2 className={headingClass}>
-              <Highlight text="Visit our campus" word="campus" className={HL.coral} />
+              Visit our campus
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">{siteConfig.contact.address}</p>
           </div>
           {/* Placeholder map location — replace with the school's real address/embed. */}
-          <div className="mt-8 h-[28rem] overflow-hidden rounded-[2rem] shadow-card">
+          <div className="mt-12 h-[28rem] overflow-hidden rounded-[2rem] shadow-card">
             <iframe
               title="Map showing the location of Semester College (sample location)"
               src="https://www.google.com/maps?q=Ikeja,%20Lagos&output=embed"
@@ -224,17 +224,17 @@ const ContactPage = () => {
         </div>
       </section>
 
-      {/* FAQ — soft violet field */}
-      <section className="bg-tint-violet">
+      {/* FAQ — soft blue field */}
+      <section className="bg-tint-blue">
         <div className={`${containerClass} ${sectionPad}`}>
           <div className="mx-auto max-w-3xl">
             <h2 className={headingClass}>
-              <Highlight text="Frequently asked questions" word={lastWord('Frequently asked questions')} className={HL.violet} />
+              Frequently asked questions
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-600">
               Answers to some of the questions families ask us most often.
             </p>
-            <div className="mt-8">
+            <div className="mt-12">
               <FAQ />
             </div>
           </div>
