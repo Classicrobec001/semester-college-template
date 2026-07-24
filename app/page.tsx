@@ -1,429 +1,340 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
-import {
-  MapPin,
-  Phone,
-  Mail,
-  ArrowRight,
-  Sparkles,
-  Star,
-  GraduationCap,
-  Quote
-} from 'lucide-react';
+import { Star, GraduationCap, Sparkles } from 'lucide-react';
 import { home } from '../data/home';
 import { siteConfig, telHref } from '../data/siteConfig';
 import { ICONS, type IconKey } from '../components/ui/IconCard';
-import { containerClass, headingClass } from '../components/ui/Section';
-import { type Accent, CHIP, HL, TAG, CYCLE, primaryPill, ghostPill } from '../components/ui/theme';
+import { container, sectionY, h2Class, leadClass, Button, ArrowLink } from '../components/ui/kit';
+import { Reveal } from '../components/Reveal';
 
 export const metadata: Metadata = {
   title: 'Semester College | Learning for every stage of life',
   description:
-    'Semester College is a vibrant all-through school in Lagos offering rigorous academics and character development from primary through post-secondary. Explore our programmes, facilities, and admissions.'
+    'Semester College is an all-through school in Lagos offering rigorous academics and genuine care from primary through post-secondary. Explore our programmes, facilities, and admissions.'
 };
 
-function iconFor(key: IconKey) {
-  return ICONS[key] ?? Sparkles;
+function Ico({ name, className = 'h-5 w-5' }: { name: IconKey; className?: string }) {
+  const Icon = ICONS[name] ?? Sparkles;
+  return <Icon className={className} />;
 }
 
 export default function Home() {
   return (
     <div className="overflow-x-clip">
-      {/* 1. HERO — bright, cut-out student on a coloured disc with floating depth */}
-      <section className="relative isolate overflow-hidden bg-tint-blue">
-        <div className={`${containerClass} grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[1.05fr_minmax(0,0.95fr)] lg:gap-8 lg:py-24`}>
-          {/* copy */}
-          <div className="hero-rise max-w-xl">
-            <h1 className="font-display text-[clamp(2.5rem,5.6vw,4.25rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-slate-900 [text-wrap:balance]">
-              {home.hero.tagline}
+      {/* ============================ HERO ============================ */}
+      <section className={`${container} relative pb-10 pt-10 lg:pb-20 lg:pt-16`}>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16">
+          <div className="max-w-xl">
+            <h1
+              className="lift font-display text-[clamp(2.6rem,6vw,5.25rem)] font-extrabold leading-[1.0] tracking-[-0.03em] text-ink [text-wrap:balance]"
+              style={{ ['--d' as string]: '0s' }}
+            >
+              Learning for every stage of life
             </h1>
-            <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600 [text-wrap:pretty]">
+            <p
+              className="lift mt-6 max-w-lg text-[1.125rem] leading-[1.65] text-body [text-wrap:pretty]"
+              style={{ ['--d' as string]: '0.12s' }}
+            >
               {home.hero.valueStatement}
             </p>
-            <div className="mt-9">
-              <Link href={home.hero.primaryCta.href} className={primaryPill}>
-                {home.hero.primaryCta.label}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className="lift mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ ['--d' as string]: '0.18s' }}>
+              <Button href="/contact" variant="primary" arrow>
+                Enquire Now
+              </Button>
+              <ArrowLink href="/about">Discover the school</ArrowLink>
             </div>
 
-            {/* trust row */}
-            <div className="mt-10 flex items-center gap-4">
-              <div className="flex -space-x-3">
-                {(['blue', 'coral', 'sun', 'blue'] as Accent[]).map((a, i) => (
+            <div className="lift mt-12 flex items-center gap-4" style={{ ['--d' as string]: '0.24s' }}>
+              <div className="flex -space-x-2.5">
+                {['A', 'O', 'M', 'T'].map((initial) => (
                   <span
-                    key={a}
-                    className={`grid h-10 w-10 place-items-center rounded-full border-2 border-tint-blue text-sm font-bold ${CHIP[a]}`}
+                    key={initial}
+                    className="grid h-9 w-9 place-items-center rounded-full bg-surface-2 text-[0.8rem] font-semibold text-brand-700 ring-2 ring-bg"
                   >
-                    {['A', 'O', 'M', 'T'][i]}
+                    {initial}
                   </span>
                 ))}
               </div>
               <div>
-                <div className="flex items-center gap-1 text-sun-500">
+                <div className="flex items-center gap-0.5 text-amber">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}
                 </div>
-                <p className="mt-1 text-sm font-medium text-slate-600">Loved by 1,200+ families</p>
+                <p className="mt-0.5 text-[0.85rem] text-muted">Loved by 1,200+ families</p>
               </div>
             </div>
           </div>
 
-          {/* cut-out portrait on a coloured disc */}
-          <div className="hero-rise-delay relative mx-auto w-full max-w-md">
-            <div
-              aria-hidden
-              className="absolute left-1/2 top-1/2 -z-10 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-200"
-            />
-            <div className="relative aspect-[4/5] -rotate-2 overflow-hidden rounded-[2.5rem] shadow-card">
+          {/* Hero photograph */}
+          <div className="lift relative mx-auto w-full max-w-md lg:max-w-none" style={{ ['--d' as string]: '0.1s' }}>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] shadow-[var(--shadow-e2)]">
               <Image
                 src={home.hero.image.src}
                 alt={home.hero.image.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="ken-burns object-cover"
               />
+              <div className="pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ring-ink/5" />
             </div>
 
-            {/* floating badge — enrolment */}
-            <div className="float-soft absolute -left-4 top-8 flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-3 shadow-float backdrop-blur sm:-left-8">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              <span className="text-sm font-semibold text-slate-800">Now enrolling 2026/27</span>
+            <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-surface/90 px-3.5 py-2 text-[0.8rem] font-semibold text-ink shadow-[var(--shadow-e1)] backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Now enrolling 2026/27
             </div>
 
-            {/* floating badge — outcome stat */}
-            <div className="float-soft-slow absolute -right-3 bottom-8 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-float sm:-right-6">
-              <span className={`grid h-11 w-11 place-items-center rounded-xl ${CHIP.coral}`}>
+            <div className="absolute -bottom-5 -left-5 flex items-center gap-3 rounded-2xl bg-surface px-5 py-4 shadow-[var(--shadow-e2)] sm:-left-8">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
                 <GraduationCap className="h-5 w-5" />
               </span>
               <div>
-                <div className="font-display text-xl font-extrabold leading-none text-slate-900">95%</div>
-                <div className="mt-1 text-xs font-medium text-slate-500">to university</div>
+                <div className="font-display text-xl font-extrabold leading-none text-ink">95%</div>
+                <div className="mt-1 text-[0.78rem] text-muted">progress to university</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. STATS BAR — overlaps the hero seam for depth */}
-      <section className="bg-white">
-        <div className={containerClass}>
-          <div className="relative z-10 -mt-12 grid grid-cols-2 gap-x-6 gap-y-8 rounded-3xl bg-white px-8 py-10 shadow-card lg:grid-cols-4 lg:-mt-16">
-            {home.heroStats.map((stat, i) => {
-              const accent = CYCLE[i % CYCLE.length];
-              const Icon = iconFor(stat.icon);
-              return (
-                <div
-                  key={stat.label}
-                  className="flex items-center gap-4 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-slate-100 lg:[&:not(:first-child)]:pl-6"
-                >
-                  <span className={`grid h-12 w-12 flex-none place-items-center rounded-2xl ${CHIP[accent]}`}>
-                    <Icon className="h-6 w-6" />
+      {/* ============================ STATS STRIP ============================ */}
+      <section className={container}>
+        <Reveal className="grid grid-cols-2 gap-y-8 rounded-3xl bg-surface-2 px-6 py-9 sm:px-10 lg:grid-cols-4">
+          {home.heroStats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`px-2 sm:px-6 ${i % 2 === 1 ? 'border-l border-line' : ''} ${
+                i >= 2 ? 'border-t border-line pt-8 lg:border-t-0 lg:pt-0' : ''
+              } lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-line`}
+            >
+              <div className="font-display text-[2.1rem] font-extrabold leading-none tracking-[-0.02em] text-ink">
+                {stat.value}
+              </div>
+              <div className="mt-2 text-[0.9rem] text-muted">{stat.label}</div>
+            </div>
+          ))}
+        </Reveal>
+      </section>
+
+      {/* ============================ WHO WE ARE ============================ */}
+      <section className={`${container} ${sectionY}`}>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="relative order-last lg:order-first">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] shadow-[var(--shadow-e2)]">
+              <Image
+                src={home.whyChooseUs.image.src}
+                alt={home.whyChooseUs.image.alt}
+                fill
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={0.08} className="max-w-xl">
+            <h2 className={h2Class}>{home.intro.heading}</h2>
+            <p className={`mt-6 ${leadClass} text-[1.15rem]`}>{home.intro.body}</p>
+            <div className="mt-8">
+              <ArrowLink href="/about">Our story &amp; leadership</ArrowLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============================ VALUES ============================ */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
+          <Reveal className="max-w-2xl">
+            <h2 className={h2Class}>{home.values.heading}</h2>
+            <p className={`mt-5 ${leadClass}`}>{home.values.intro}</p>
+          </Reveal>
+          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {home.values.items.map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.06} className="lg:border-l lg:border-line lg:pl-8">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-surface text-brand-700 shadow-[var(--shadow-e1)]">
+                  <Ico name={item.icon} />
+                </span>
+                <h3 className="mt-6 text-[1.15rem] font-bold text-ink">{item.title}</h3>
+                <p className="mt-2.5 text-[0.95rem] leading-7 text-body">{item.description}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ WHY CHOOSE US ============================ */}
+      <section className={`${container} ${sectionY}`}>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="max-w-xl">
+            <h2 className={h2Class}>{home.whyChooseUs.heading}</h2>
+            <p className={`mt-5 ${leadClass}`}>{home.whyChooseUs.intro}</p>
+            <ul className="mt-9 space-y-7">
+              {home.whyChooseUs.items.map((item) => (
+                <li key={item.title} className="flex gap-4">
+                  <span className="mt-0.5 grid h-10 w-10 flex-none place-items-center rounded-xl bg-surface-2 text-brand-700">
+                    <Ico name={item.icon} />
                   </span>
-                  <div className="min-w-0">
-                    <div className="font-display text-2xl font-extrabold tracking-tight text-slate-900">
-                      {stat.value}
-                    </div>
-                    <div className="mt-1 text-sm leading-snug text-slate-600">{stat.label}</div>
+                  <div>
+                    <h3 className="text-[1.05rem] font-bold text-ink">{item.title}</h3>
+                    <p className="mt-1.5 text-[0.95rem] leading-7 text-body">{item.description}</p>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08} className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] shadow-[var(--shadow-e2)]">
+              <Image
+                src={home.intro.image.src}
+                alt={home.intro.image.alt}
+                fill
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 3. WHO WE ARE — text left / image-in-blob right */}
-      <section className="bg-white">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <div className="min-w-0">
-              <h2 className={headingClass}>
-                {home.intro.heading}
-              </h2>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 [text-wrap:pretty]">
-                {home.intro.body}
-              </p>
-            </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div
-                aria-hidden
-                className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-sun-100"
-              />
-              <div
-                aria-hidden
-                className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-brand-200/70"
-              />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
-                <Image
-                  src={home.intro.image.src}
-                  alt={home.intro.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. CORE VALUES — colourful, staggered cards on a soft blue field */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {home.values.heading}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{home.values.intro}</p>
-          </div>
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {home.values.items.map((item, i) => {
-              const accent = CYCLE[i % CYCLE.length];
-              const Icon = iconFor(item.icon);
-              return (
-                <div
-                  key={item.title}
-                  style={{ '--rise-delay': `${i * 90}ms` } as CSSProperties}
-                  className={`rise-in rounded-3xl bg-white p-7 shadow-soft transition hover:-translate-y-1.5 hover:shadow-card lg:[&:nth-child(even)]:translate-y-6`}
-                >
-                  <span className={`grid h-14 w-14 place-items-center rounded-2xl ${CHIP[accent]}`}>
-                    <Icon className="h-7 w-7" />
-                  </span>
-                  <h3 className="mt-6 text-lg font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. WHY CHOOSE US — image-in-blob left / feature list right */}
-      <section className="bg-white">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <div className="relative order-last mx-auto w-full max-w-md lg:order-first">
-              <div
-                aria-hidden
-                className="absolute -left-6 -bottom-6 -z-10 h-44 w-44 rounded-full bg-coral-100"
-              />
-              <div
-                aria-hidden
-                className="float-soft absolute -right-4 -top-4 h-16 w-16 rounded-2xl bg-brand-100"
-              />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
-                <Image
-                  src={home.whyChooseUs.image.src}
-                  alt={home.whyChooseUs.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            <div className="min-w-0">
-              <h2 className={headingClass}>
-                {home.whyChooseUs.heading}
-              </h2>
-              <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.whyChooseUs.intro}</p>
-              <ul className="mt-8 space-y-5">
-                {home.whyChooseUs.items.map((item, i) => {
-                  const accent = CYCLE[i % CYCLE.length];
-                  const Icon = iconFor(item.icon);
-                  return (
-                    <li key={item.title} className="flex gap-4">
-                      <span className={`mt-1 grid h-11 w-11 flex-none place-items-center rounded-2xl ${CHIP[accent]}`}>
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="font-bold text-slate-900">{item.title}</h3>
-                        <p className="mt-1 text-sm leading-6 text-slate-600">{item.description}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FACILITIES — feature cards left / image right, on a soft blue field */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="min-w-0">
-              <h2 className={headingClass}>
-                {home.facilities.heading}
-              </h2>
-              <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">{home.facilities.intro}</p>
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {home.facilities.items.map((item, i) => {
-                  const accent = CYCLE[i % CYCLE.length];
-                  const Icon = iconFor(item.icon);
-                  return (
-                    <div key={item.title} className="rounded-2xl bg-white p-5 shadow-soft">
-                      <span className={`grid h-11 w-11 place-items-center rounded-xl ${CHIP[accent]}`}>
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <h3 className="mt-4 font-bold text-slate-900">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-600">{item.description}</p>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="mt-9">
-                <Link href={home.facilities.cta.href} className={ghostPill}>
-                  {home.facilities.cta.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div
-                aria-hidden
-                className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-brand-200/60"
-              />
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] shadow-card">
+      {/* ============================ FACILITIES PREVIEW ============================ */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] shadow-[var(--shadow-e2)] lg:sticky lg:top-28">
                 <Image
                   src={home.facilities.image.src}
                   alt={home.facilities.image.alt}
                   fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  sizes="(min-width: 1024px) 46vw, 92vw"
                   className="object-cover"
                 />
               </div>
+            </Reveal>
+            <div>
+              <Reveal className="max-w-lg">
+                <h2 className={h2Class}>{home.facilities.heading}</h2>
+                <p className={`mt-5 ${leadClass}`}>{home.facilities.intro}</p>
+              </Reveal>
+              <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2">
+                {home.facilities.items.map((item, i) => (
+                  <Reveal key={item.title} delay={i * 0.05} className="bg-surface p-6">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-2 text-brand-700">
+                      <Ico name={item.icon} />
+                    </span>
+                    <h3 className="mt-4 text-[1rem] font-bold text-ink">{item.title}</h3>
+                    <p className="mt-1.5 text-[0.9rem] leading-6 text-body">{item.description}</p>
+                  </Reveal>
+                ))}
+              </div>
+              <Reveal className="mt-10">
+                <Button href={home.facilities.cta.href} variant="secondary" arrow>
+                  {home.facilities.cta.label}
+                </Button>
+              </Reveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. ACHIEVEMENTS — multi-colour stat numbers */}
-      <section className="bg-white">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {home.achievements.heading}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{home.achievements.intro}</p>
-          </div>
-          <dl className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {home.achievements.stats.map((stat, i) => {
-              const accent = CYCLE[i % CYCLE.length];
-              return (
-                <div key={stat.label} className={`rounded-3xl ${TAG[accent].split(' ')[0]} p-7`}>
-                  <dt className={`font-display text-5xl font-extrabold tracking-tight ${HL[accent]}`}>
-                    {stat.value}
-                  </dt>
-                  <dd className="mt-3 text-sm leading-6 text-slate-700">{stat.label}</dd>
-                </div>
-              );
-            })}
+      {/* ============================ ACHIEVEMENTS (white band) ============================ */}
+      <section className="bg-surface">
+        <div className={`${container} ${sectionY}`}>
+          <Reveal className="max-w-2xl">
+            <h2 className={h2Class}>{home.achievements.heading}</h2>
+            <p className={`mt-5 ${leadClass}`}>{home.achievements.intro}</p>
+          </Reveal>
+          <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
+            {home.achievements.stats.map((stat, i) => (
+              <Reveal
+                key={stat.label}
+                delay={i * 0.06}
+                as="div"
+                className="lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-line lg:[&:not(:first-child)]:pl-8"
+              >
+                <dt className="font-display text-[clamp(2.6rem,4.5vw,3.6rem)] font-extrabold leading-none tracking-[-0.02em] text-ink">
+                  {stat.value}
+                </dt>
+                <dd className="mt-3 text-[0.95rem] leading-6 text-muted">{stat.label}</dd>
+              </Reveal>
+            ))}
           </dl>
-          <div className="mt-10">
-            <Link href={home.achievements.cta.href} className={ghostPill}>
+          <Reveal className="mt-14">
+            <Button href={home.achievements.cta.href} variant="primary" arrow>
               {home.achievements.cta.label}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            </Button>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============================ TESTIMONIALS ============================ */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
+          <Reveal className="max-w-2xl">
+            <h2 className={h2Class}>{home.testimonials.heading}</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {home.testimonials.items.map((item, i) => {
+            const initials = item.attribution
+              .replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/i, '')
+              .split(' ')
+              .slice(0, 2)
+              .map((w) => w[0])
+              .join('');
+            return (
+              <Reveal
+                key={i}
+                delay={i * 0.08}
+                as="figure"
+                className="flex h-full flex-col rounded-2xl bg-surface p-8 shadow-[var(--shadow-e1)]"
+              >
+                <blockquote className="flex-1 text-[1.05rem] leading-[1.65] text-ink [text-wrap:pretty]">
+                  “{item.quote}”
+                </blockquote>
+                <figcaption className="mt-7 flex items-center gap-3 border-t border-line pt-5">
+                  <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-surface-2 text-[0.8rem] font-semibold text-brand-700">
+                    {initials}
+                  </span>
+                  <span className="text-[0.9rem] font-medium text-muted">{item.attribution}</span>
+                </figcaption>
+              </Reveal>
+            );
+          })}
           </div>
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS — quote cards on a soft blue field */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} py-20 lg:py-28`}>
+      {/* ============================ CLOSING CTA (full-bleed) ============================ */}
+      <section className="relative isolate overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=2000&q=80"
+          alt="The Semester College campus"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-brand-950/80" />
+        <div className={`${container} relative py-[clamp(5rem,10vw,8rem)]`}>
           <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {home.testimonials.heading}
-            </h2>
-          </div>
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {home.testimonials.items.map((item, i) => {
-              const accent = CYCLE[i % CYCLE.length];
-              const initials = item.attribution
-                .replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/i, '')
-                .split(' ')
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join('');
-              return (
-                <figure
-                  key={i}
-                  className={`flex h-full flex-col rounded-3xl bg-white p-7 shadow-soft ${i === 1 ? 'lg:-translate-y-4' : ''}`}
-                >
-                  <Quote className={`h-9 w-9 ${HL[accent]}`} />
-                  <blockquote className="mt-4 flex-1 text-base leading-7 text-slate-700">
-                    {item.quote}
-                  </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                    <span className={`grid h-11 w-11 flex-none place-items-center rounded-full text-sm font-bold ${CHIP[accent]}`}>
-                      {initials}
-                    </span>
-                    <span className="text-sm font-medium text-slate-600">{item.attribution}</span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. CONTACT CTA — the bold colour block */}
-      <section className="relative isolate overflow-hidden bg-brand-700">
-        <div className={`${containerClass} py-20 lg:py-28`}>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div className="min-w-0">
-              <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white [text-wrap:balance]">
+            <Reveal>
+              <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.025em] text-white [text-wrap:balance]">
                 {home.contactCta.heading}
               </h2>
-              <p className="mt-5 max-w-xl text-lg leading-8 text-brand-100">{home.contactCta.body}</p>
-              <div className="mt-9">
-                <Link
-                  href={home.contactCta.cta.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-base font-semibold text-brand-700 shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700"
-                >
+              <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.7] text-brand-100 [text-wrap:pretty]">
+                {home.contactCta.body}
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Button href={home.contactCta.cta.href} variant="onDark" arrow>
                   {home.contactCta.cta.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <dl className="grid gap-4">
-              {[
-                { Icon: MapPin, node: siteConfig.contact.address },
-                {
-                  Icon: Phone,
-                  node: (
-                    <a href={telHref(siteConfig.contact.phone)} className="transition hover:text-white">
-                      {siteConfig.contact.phone}
-                    </a>
-                  )
-                },
-                {
-                  Icon: Mail,
-                  node: (
-                    <a href={`mailto:${siteConfig.contact.email}`} className="transition hover:text-white">
-                      {siteConfig.contact.email}
-                    </a>
-                  )
-                }
-              ].map(({ Icon, node }, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-4 rounded-2xl bg-white/10 px-5 py-4 text-brand-50 backdrop-blur-sm"
+                </Button>
+                <a
+                  href={telHref(siteConfig.contact.phone)}
+                  className="text-[0.95rem] font-semibold text-white/90 transition-colors hover:text-white"
                 >
-                  <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-white/15 text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <dd className="pt-2 leading-7">{node}</dd>
-                </div>
-              ))}
-            </dl>
+                  {siteConfig.contact.phone}
+                </a>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

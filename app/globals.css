@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand blue ramp — a deliberate, slightly royal azure (not default Tailwind blue) */
+  /* ---- Brand blue ramp — deliberate, slightly royal azure ---------------- */
   --color-brand-50: oklch(0.971 0.014 256);
   --color-brand-100: oklch(0.934 0.031 256);
   --color-brand-200: oklch(0.885 0.058 256);
@@ -10,105 +10,109 @@
   --color-brand-500: oklch(0.625 0.199 262);
   --color-brand-600: oklch(0.548 0.224 263);
   --color-brand-700: oklch(0.488 0.214 264);
-  --color-brand-800: oklch(0.424 0.176 265);
-  --color-brand-900: oklch(0.379 0.138 266);
-  --color-brand-950: oklch(0.282 0.088 267);
+  --color-brand-800: oklch(0.404 0.152 264);
+  --color-brand-900: oklch(0.320 0.108 265);
+  --color-brand-950: oklch(0.242 0.070 266);
 
-  /* Secondary accent — a brighter sky tone for small highlights only */
-  --color-accent-400: oklch(0.792 0.122 222);
-  --color-accent-500: oklch(0.704 0.142 228);
+  /* ---- Semantic surface + ink system (the real palette) ------------------ */
+  --color-bg: oklch(0.992 0.003 255);       /* page — soft cool off-white, never warm cream */
+  --color-surface: oklch(1 0 0);            /* cards / media */
+  --color-surface-2: oklch(0.967 0.005 255);/* subtle fills, hovers, insets */
+  --color-tint: oklch(0.972 0.015 255);     /* very light blue — alternating section bands */
+  --color-ink: oklch(0.24 0.03 262);        /* headings — near-black blue-slate */
+  --color-body: oklch(0.42 0.022 262);      /* prose */
+  --color-muted: oklch(0.52 0.02 262);      /* captions / meta */
+  --color-line: oklch(0.905 0.006 262);     /* hairlines */
+  --color-amber: oklch(0.80 0.12 76);       /* warm whisper — rating stars only */
 
-  /* ---- Energetic multi-accent system (homepage) ------------------------- */
-  /* Coral/orange ramp (~hue 40) — why-choose, warm accents */
-  --color-coral-50: oklch(0.966 0.018 45);
-  --color-coral-100: oklch(0.928 0.046 45);
-  --color-coral-200: oklch(0.872 0.082 43);
-  --color-coral-500: oklch(0.701 0.176 40);
-  --color-coral-600: oklch(0.645 0.184 38);
-  --color-coral-700: oklch(0.558 0.158 36);
-  --color-coral-800: oklch(0.470 0.124 34);
+  /* ---- Type ------------------------------------------------------------- */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Sunny amber ramp (~hue 80) — highlights, badges */
-  --color-sun-50: oklch(0.978 0.024 90);
-  --color-sun-100: oklch(0.952 0.054 88);
-  --color-sun-200: oklch(0.910 0.092 86);
-  --color-sun-400: oklch(0.842 0.142 85);
-  --color-sun-500: oklch(0.792 0.158 83);
-  --color-sun-700: oklch(0.520 0.110 75);
-  --color-sun-800: oklch(0.450 0.098 72);
-
-  /* Very-light tinted section backgrounds */
-  --color-tint-blue: oklch(0.978 0.012 256);
-  --color-tint-coral: oklch(0.980 0.012 45);
-
-  /* Legacy aliases so existing primary/accent references resolve under Tailwind v4 */
-  --color-primary: var(--color-brand-600);
-  --color-accent: var(--color-brand-800);
-
-  /* Display font for headings — --font-bricolage is set site-wide on <html> in layout.tsx */
-  --font-display: var(--font-bricolage), Inter, ui-sans-serif, system-ui, sans-serif;
-
-  /* Easing + motion */
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Soft, single-source depth shadows (no border pairing) */
-  --shadow-brand: 0 24px 60px -24px oklch(0.488 0.214 264 / 0.45);
-  --shadow-soft: 0 18px 40px -22px oklch(0.379 0.138 266 / 0.30);
-  --shadow-card: 0 16px 36px -26px oklch(0.379 0.138 266 / 0.22);
-  --shadow-float: 0 14px 30px -16px oklch(0.282 0.088 267 / 0.32);
+  /* ---- Elevation — one soft, single-source shadow per role (no borders) -- */
+  --shadow-e1: 0 1px 2px oklch(0.24 0.03 262 / 0.04), 0 8px 24px -14px oklch(0.24 0.03 262 / 0.14);
+  --shadow-e2: 0 2px 6px oklch(0.24 0.03 262 / 0.05), 0 24px 48px -24px oklch(0.24 0.03 262 / 0.20);
+  --shadow-brand: 0 20px 44px -20px oklch(0.488 0.214 264 / 0.40);
 }
 
 :root {
   color-scheme: light;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ---- Homepage motion ---------------------------------------------------- */
-/* Hero load-in: pure CSS so it works without JS and always settles visible. */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: none; }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Gentle float for hero badges / decorative shapes */
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
 }
 
-/* Staggered rise for grids of cards */
+/* Selection + focus */
+::selection {
+  background: var(--color-brand-600);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* ---- Motion system ------------------------------------------------------ */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+  html { scroll-behavior: smooth; }
+
+  /* Orchestrated hero load-in (staggered via --d) */
+  .lift {
+    animation: rise-in 0.9s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0s);
   }
-  .hero-rise {
-    animation: hero-rise 0.8s var(--ease-out-quint) both;
+
+  /* Scroll reveal — hidden ONLY when JS is present to reveal it; SSR/no-JS
+     paints fully visible so content is never gated on a transition. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
   }
-  .hero-rise-delay {
-    animation: hero-rise 0.8s var(--ease-out-quint) 0.12s both;
-  }
-  .float-soft {
-    animation: float-soft 6s ease-in-out infinite;
-  }
-  .float-soft-slow {
-    animation: float-soft 8s ease-in-out infinite;
-  }
-  .rise-in {
-    animation: rise-in 0.7s var(--ease-out-quint) both;
-    animation-delay: var(--rise-delay, 0s);
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.8s var(--ease-out-expo);
+    transition-delay: var(--d, 0s);
   }
 }
 
-/* Reduced motion: everything settles instantly, fully visible. */
+/* Reduced motion: no entrance transforms, everything visible instantly. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-rise-delay,
-  .rise-in {
+  .lift,
+  .js .reveal,
+  .js .reveal.is-in {
     animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
+}
+
+/* Subtle continuous drift for the hero photograph frame (paused for reduced motion). */
+@keyframes ken-burns {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.09); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ken-burns { animation: ken-burns 18s ease-out both; }
 }

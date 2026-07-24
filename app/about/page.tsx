@@ -4,8 +4,8 @@ import { about } from '../../data/about';
 import { coreValues } from '../../data/values';
 import { IconCard } from '../../components/ui/IconCard';
 import { FAQ } from '../../components/FAQ';
-import { PageHeader, containerClass, sectionPad, headingClass } from '../../components/ui/Section';
-import { TAG, CYCLE } from '../../components/ui/theme';
+import { PageHeader, container, sectionY, h2Class, leadClass } from '../../components/ui/kit';
+import { Reveal } from '../../components/Reveal';
 
 export const metadata: Metadata = {
   title: 'About Semester College | Our History, Mission & Leadership',
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     "Learn about Semester College's history, mission, vision, core values, and leadership — an all-through school serving students from primary through post-secondary."
 };
 
-// Sample campus photo — swap for a real Semester College photo via Cloudinary.
 const historyImage = {
   src: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1200&q=80',
   alt: 'The Semester College campus'
@@ -22,145 +21,115 @@ const historyImage = {
 export default function AboutPage() {
   return (
     <div className="overflow-x-clip">
-      {/* 1. Page header */}
       <PageHeader title={about.header.title} subtitle={about.header.subtitle} />
 
-      {/* 2. School history — text left / photo-in-blob right */}
-      <section className="bg-white">
-        <div className={`${containerClass} ${sectionPad}`}>
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <div className="min-w-0">
-              <h2 className={headingClass}>
-                {about.history.heading}
-              </h2>
-              <div className="mt-6 space-y-5 text-lg leading-8 text-slate-600 [text-wrap:pretty]">
-                {about.history.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
+      {/* History — editorial split */}
+      <section className={`${container} ${sectionY}`}>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="max-w-xl">
+            <h2 className={h2Class}>{about.history.heading}</h2>
+            <div className="mt-6 space-y-5 text-[1.0625rem] leading-[1.75] text-body [text-wrap:pretty]">
+              {about.history.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div aria-hidden className="absolute -right-6 -top-6 -z-10 h-40 w-40 rounded-full bg-sun-100" />
-              <div aria-hidden className="float-soft absolute -bottom-5 -left-5 h-20 w-20 rounded-2xl bg-brand-200/70" />
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-card">
-                <Image
-                  src={historyImage.src}
-                  alt={historyImage.alt}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
+          </Reveal>
+          <Reveal delay={0.08} className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] shadow-[var(--shadow-e2)]">
+              <Image src={historyImage.src} alt={historyImage.alt} fill sizes="(min-width:1024px) 46vw, 92vw" className="object-cover" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 3. Mission & vision — soft blue field */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} ${sectionPad}`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {about.missionVision.heading}
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {[about.missionVision.mission, about.missionVision.vision].map((card) => (
-              <div key={card.title} className="rounded-3xl bg-white p-8 shadow-soft">
-                <h3 className="text-xl font-bold text-slate-900">{card.title}</h3>
-                <p className="mt-3 leading-8 text-slate-600">{card.body}</p>
-              </div>
+      {/* Mission & vision */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
+          <Reveal className="max-w-2xl">
+            <h2 className={h2Class}>{about.missionVision.heading}</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-line md:grid-cols-2">
+            {[about.missionVision.mission, about.missionVision.vision].map((card, i) => (
+              <Reveal key={card.title} delay={i * 0.08} className="bg-surface p-8 sm:p-10">
+                <h3 className="text-[1.35rem] font-bold text-ink">{card.title}</h3>
+                <p className="mt-4 text-[1.0625rem] leading-[1.75] text-body [text-wrap:pretty]">{card.body}</p>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Core values — energetic cards, cycling accents */}
-      <section className="bg-white">
-        <div className={`${containerClass} ${sectionPad}`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {about.values.heading}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{about.values.intro}</p>
-          </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {coreValues.map((value, i) => (
-              <IconCard key={value.title} {...value} accent={CYCLE[i % CYCLE.length]} />
-            ))}
-          </div>
+      {/* Core values */}
+      <section className={`${container} ${sectionY}`}>
+        <Reveal className="max-w-2xl">
+          <h2 className={h2Class}>{about.values.heading}</h2>
+          <p className={`mt-5 ${leadClass}`}>{about.values.intro}</p>
+        </Reveal>
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {coreValues.map((value, i) => (
+            <Reveal key={value.title} delay={i * 0.06} className="lg:border-l lg:border-line lg:pl-8">
+              <IconCard icon={value.icon} title={value.title} description={value.description} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* 5. Message from the Principal — soft blue field, portrait in blob */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} ${sectionPad}`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {about.principal.heading}
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[20rem_1fr] lg:items-start lg:gap-16">
-            <div className="relative mx-auto w-full max-w-xs">
-              <div aria-hidden className="absolute -left-5 -top-5 -z-10 h-32 w-32 rounded-full bg-sun-100" />
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-card">
-                <Image
-                  src={about.principal.image.src}
-                  alt={about.principal.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 20rem, 100vw"
-                  className="object-cover"
-                />
+      {/* Principal */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
+          <Reveal className="max-w-2xl">
+            <h2 className={h2Class}>{about.principal.heading}</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-10 lg:grid-cols-[22rem_1fr] lg:items-start lg:gap-16">
+            <Reveal className="relative mx-auto w-full max-w-xs lg:max-w-none">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] shadow-[var(--shadow-e2)]">
+                <Image src={about.principal.image.src} alt={about.principal.image.alt} fill sizes="(min-width:1024px) 22rem, 90vw" className="object-cover" />
               </div>
-            </div>
-            <div className="min-w-0">
-              <blockquote className="space-y-5 text-lg leading-8 text-slate-700 [text-wrap:pretty]">
-                {about.principal.message.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <blockquote className="space-y-5 text-[1.15rem] leading-[1.7] text-ink [text-wrap:pretty]">
+                {about.principal.message.map((p, i) => (
+                  <p key={i}>{p}</p>
                 ))}
               </blockquote>
-              <div className="mt-6">
-                <p className="font-bold text-slate-900">{about.principal.name}</p>
-                <p className="text-sm font-semibold text-brand-700">{about.principal.title}</p>
+              <div className="mt-7 border-t border-line pt-5">
+                <p className="font-bold text-ink">{about.principal.name}</p>
+                <p className="mt-0.5 text-[0.95rem] text-muted">{about.principal.title}</p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 6. Accreditation & affiliations — white, colourful pills */}
-      <section className="bg-white">
-        <div className={`${containerClass} ${sectionPad}`}>
-          <div className="max-w-2xl">
-            <h2 className={headingClass}>
-              {about.accreditation.heading}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{about.accreditation.intro}</p>
-          </div>
-          <div className="mt-12 flex flex-wrap gap-3">
-            {about.accreditation.affiliations.map((name, i) => (
-              <span
-                key={name}
-                className={`inline-flex items-center rounded-full px-5 py-3 text-sm font-semibold ${TAG[CYCLE[i % CYCLE.length]]}`}
-              >
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
+      {/* Accreditation */}
+      <section className={`${container} ${sectionY}`}>
+        <Reveal className="max-w-2xl">
+          <h2 className={h2Class}>{about.accreditation.heading}</h2>
+          <p className={`mt-5 ${leadClass}`}>{about.accreditation.intro}</p>
+        </Reveal>
+        <Reveal className="mt-10 flex flex-wrap gap-3">
+          {about.accreditation.affiliations.map((name) => (
+            <span
+              key={name}
+              className="inline-flex items-center rounded-full bg-surface-2 px-5 py-2.5 text-[0.9rem] font-medium text-body ring-1 ring-line"
+            >
+              {name}
+            </span>
+          ))}
+        </Reveal>
       </section>
 
-      {/* 7. FAQ — soft blue field */}
-      <section className="bg-tint-blue">
-        <div className={`${containerClass} ${sectionPad}`}>
+      {/* FAQ */}
+      <section className="bg-tint">
+        <div className={`${container} ${sectionY}`}>
           <div className="mx-auto max-w-3xl">
-            <h2 className={headingClass}>
-              {about.faq.heading}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600">{about.faq.intro}</p>
-            <div className="mt-12">
+            <Reveal>
+              <h2 className={h2Class}>{about.faq.heading}</h2>
+              <p className={`mt-5 ${leadClass}`}>{about.faq.intro}</p>
+            </Reveal>
+            <Reveal className="mt-10">
               <FAQ />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

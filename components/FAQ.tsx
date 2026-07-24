@@ -12,14 +12,14 @@ interface FAQProps {
  */
 export function FAQ({ items = faqs }: FAQProps) {
   return (
-    <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <div className="divide-y divide-line overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
       {items.map((item, index) => (
         <details key={index} className="group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-slate-900 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-[1.0625rem] font-semibold text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 [&::-webkit-details-marker]:hidden">
             {item.question}
-            <ChevronDown className="h-5 w-5 flex-none text-brand-600 transition-transform duration-200 group-open:rotate-180" />
+            <ChevronDown className="h-5 w-5 flex-none text-brand-700 transition-transform duration-200 group-open:rotate-180" />
           </summary>
-          <p className="px-5 pb-5 leading-7 text-slate-600">{item.answer}</p>
+          <p className="px-5 pb-5 leading-[1.7] text-body">{item.answer}</p>
         </details>
       ))}
     </div>

@@ -1,77 +1,86 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Button } from './ui/Button';
+import type { Route } from 'next';
 
-const navLinks = [
-  { label: 'Home', href: '/' },
+const navLinks: { label: string; href: Route }[] = [
   { label: 'About', href: '/about' },
   { label: 'Facilities', href: '/facilities' },
   { label: 'Achievements', href: '/achievements' },
   { label: 'Gallery', href: '/gallery' }
-] as const;
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="border-b border-slate-200 bg-white shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10 lg:px-12">
-        <div>
-          <Link href="/" className="text-2xl font-bold tracking-tight text-slate-950">
-            Semester College
-          </Link>
-        </div>
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? 'border-b border-line bg-bg/80 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70'
+          : 'border-b border-transparent bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-[4.5rem] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12">
+        <Link
+          href="/"
+          className="font-display text-[1.35rem] font-extrabold tracking-[-0.03em] text-ink transition-opacity hover:opacity-70"
+        >
+          Semester&nbsp;College
+        </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-8 md:flex">
+        <nav className="hidden items-center gap-9 md:flex">
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+              className="text-[0.95rem] font-medium text-body transition-colors hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href="/contact"
-          className="hidden items-center justify-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 md:inline-flex"
-        >
-          Enquire Now
-        </Link>
-
-        <div className="md:hidden">
-          <Button
-            type="button"
-            aria-expanded={open}
-            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setOpen((current) => !current)}
-            className="border border-slate-200"
+        <div className="hidden items-center gap-3 md:flex">
+          <Link
+            href="/contact"
+            className="inline-flex items-center rounded-full bg-brand-600 px-5 py-2.5 text-[0.9rem] font-semibold text-white shadow-[var(--shadow-brand)] transition-[background-color,transform] duration-200 hover:bg-brand-700 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
-            <span className="sr-only">Toggle menu</span>
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {open ? (
-                <path d="M18 6 6 18M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </Button>
+            Enquire Now
+          </Link>
         </div>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface-2 md:hidden"
+        >
+          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            {open ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </div>
 
-      {open ? (
-        <div className="border-t border-slate-200 bg-slate-50 px-6 pb-6 md:hidden">
-          <div className="space-y-2 pt-4">
-            {navLinks.map((item) => (
+      {open && (
+        <div className="border-t border-line bg-bg/95 backdrop-blur-md md:hidden">
+          <div className="mx-auto max-w-[1200px] space-y-1 px-6 py-4">
+            {[{ label: 'Home', href: '/' as Route }, ...navLinks].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-4 py-2 text-base font-semibold text-slate-700 transition hover:bg-white hover:text-blue-600"
+                className="block rounded-xl px-3 py-2.5 text-base font-medium text-body transition-colors hover:bg-surface-2 hover:text-ink"
               >
                 {item.label}
               </Link>
@@ -79,13 +88,13 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="mt-2 block rounded-full bg-brand-600 px-4 py-3 text-center text-base font-semibold text-white transition hover:bg-brand-700"
+              className="mt-2 block rounded-full bg-brand-600 px-4 py-3 text-center text-base font-semibold text-white"
             >
               Enquire Now
             </Link>
           </div>
         </div>
-      ) : null}
+      )}
     </header>
   );
 }

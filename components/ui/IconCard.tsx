@@ -12,7 +12,6 @@ import {
   Palette,
   type LucideIcon
 } from 'lucide-react';
-import { type Accent, CHIP } from './theme';
 
 // Maps the string icon keys used in the data files to Lucide components.
 // `IconKey` gives data files a compile-time check that an icon name is valid.
@@ -37,20 +36,18 @@ interface IconCardProps {
   icon: IconKey;
   title: string;
   description: string;
-  /** Accent colour for the icon chip — cycle CYCLE[i] across a grid. */
-  accent?: Accent;
 }
 
-/** Shared energetic card: coloured icon chip + title + description (homepage values style). */
-export function IconCard({ icon, title, description, accent = 'blue' }: IconCardProps) {
+/** Restrained icon + title + description block — ink chip on a neutral surface. */
+export function IconCard({ icon, title, description }: IconCardProps) {
   const Icon = ICONS[icon] ?? Sparkles;
   return (
-    <div className="rounded-3xl bg-white p-7 shadow-soft transition hover:-translate-y-1.5 hover:shadow-card">
-      <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${CHIP[accent]}`}>
-        <Icon className="h-7 w-7" />
+    <div>
+      <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700">
+        <Icon className="h-5 w-5" />
       </span>
-      <h3 className="mt-6 text-lg font-bold text-slate-900">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+      <h3 className="mt-6 text-[1.15rem] font-bold text-ink">{title}</h3>
+      <p className="mt-2.5 text-[0.95rem] leading-7 text-body">{description}</p>
     </div>
   );
 }
